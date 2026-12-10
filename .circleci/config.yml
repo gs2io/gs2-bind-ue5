@@ -7,8 +7,8 @@ jobs:
     steps:
       - checkout
       - run:
-          name: Test release version calculation
-          command: node --test .circleci/scripts/release-version.test.mjs
+          name: Test release scripts
+          command: node --test .circleci/scripts/release-version.test.mjs .circleci/scripts/open-pr.test.mjs
       - run:
           name: Validate package and uplugin metadata
           command: node .circleci/scripts/validate-release.mjs
@@ -28,6 +28,15 @@ jobs:
               echo 'The release archive contains repository-only or build-output files.' >&2
               exit 1
             fi
+
+  open-pr:
+    docker:
+      - image: cimg/node:22.18
+    steps:
+      - checkout
+      - run:
+          name: Open pull request for develop or CU-* branch
+          command: node .circleci/scripts/open-pr.mjs
 
   publish-upm:
     docker:
@@ -96,6 +105,18 @@ workflows:
     jobs:
       - validate-upm:
           filters:
+            tags:
+              ignore: /.*/
+      - open-pr:
+          requires:
+            - validate-upm
+          context:
+            - GitHub
+          filters:
+            branches:
+              only:
+                - develop
+                - /^CU-.*$/
             tags:
               ignore: /.*/
       - publish-upm:
