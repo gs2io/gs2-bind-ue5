@@ -1,7 +1,7 @@
 {
 	"FileVersion": 3,
 	"Version": 1,
-	"VersionName": "2026.12.1",
+	"VersionName": "2026.12.2",
 	"FriendlyName": "GS2 Bind",
 	"Description": "Auto-generated uniform loader, subscription, and action bindings over EzGs2 for Unreal Engine 5.",
 	"Category": "GS2",

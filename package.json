@@ -1,6 +1,6 @@
 {
   "name": "io.gs2.ue5.bind",
-  "version": "2026.12.1",
+  "version": "2026.12.2",
   "displayName": "GS2 Bind for Unreal Engine 5",
   "description": "Auto-generated uniform loader, subscription, and action bindings over EzGs2 for Unreal Engine 5.",
   "license": "Apache-2.0",
