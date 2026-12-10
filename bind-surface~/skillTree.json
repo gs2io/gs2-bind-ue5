@@ -1,0 +1,143 @@
+{
+  "actions": {
+    "Gs2SkillTree:Release": {
+      "domainModel": "Status",
+      "ezName": "Release",
+      "loader": "NodeModel",
+      "params": [
+        "propertyId",
+        "nodeModelNames",
+        "duplicationAvoider"
+      ],
+      "stampSheet": true,
+      "studioModel": "NodeModel"
+    },
+    "Gs2SkillTree:Reset": {
+      "domainModel": "Status",
+      "ezName": "Reset",
+      "loader": "NodeModel",
+      "params": [
+        "propertyId",
+        "duplicationAvoider"
+      ],
+      "stampSheet": true,
+      "studioModel": "NodeModel"
+    }
+  },
+  "loaders": {
+    "NodeModel": {
+      "arrays": [
+        {
+          "className": "FNodeModelArrayLoader",
+          "ctor": [
+            "namespaceName"
+          ],
+          "ezType": "Gs2::UE5::SkillTree::Model::FEzNodeModel",
+          "iterator": "NodeModels",
+          "limit": true
+        }
+      ],
+      "standalone": {
+        "className": "FNodeModelLoader",
+        "ctor": [
+          "namespaceName",
+          "nodeModelName"
+        ],
+        "ezType": "Gs2::UE5::SkillTree::Model::FEzNodeModel"
+      }
+    },
+    "NodeModel.releaseConsumeActions": {
+      "arrays": [
+        {
+          "className": "FNodeModelConsumeActionArrayLoader",
+          "ctor": [
+            "namespaceName",
+            "nodeModelName"
+          ],
+          "ezType": "Gs2::UE5::SkillTree::Model::FEzConsumeAction"
+        }
+      ],
+      "element": "ConsumeAction",
+      "parent": "NodeModel",
+      "standalone": {
+        "className": "FNodeModelConsumeActionLoader",
+        "ctor": [
+          "namespaceName",
+          "nodeModelName",
+          "consumeActionIndex"
+        ],
+        "elementKey": {
+          "kind": "index",
+          "name": "consumeActionIndex"
+        },
+        "ezType": "Gs2::UE5::SkillTree::Model::FEzConsumeAction"
+      }
+    },
+    "NodeModel.releaseVerifyActions": {
+      "arrays": [
+        {
+          "className": "FNodeModelVerifyActionArrayLoader",
+          "ctor": [
+            "namespaceName",
+            "nodeModelName"
+          ],
+          "ezType": "Gs2::UE5::SkillTree::Model::FEzVerifyAction"
+        }
+      ],
+      "element": "VerifyAction",
+      "parent": "NodeModel",
+      "standalone": {
+        "className": "FNodeModelVerifyActionLoader",
+        "ctor": [
+          "namespaceName",
+          "nodeModelName",
+          "verifyActionIndex"
+        ],
+        "elementKey": {
+          "kind": "index",
+          "name": "verifyActionIndex"
+        },
+        "ezType": "Gs2::UE5::SkillTree::Model::FEzVerifyAction"
+      }
+    },
+    "Status": {
+      "standalone": {
+        "className": "FStatusLoader",
+        "ctor": [
+          "namespaceName",
+          "propertyId"
+        ],
+        "ezType": "Gs2::UE5::SkillTree::Model::FEzStatus"
+      }
+    },
+    "Status.revertAcquireActions": {
+      "arrays": [
+        {
+          "className": "FStatusAcquireActionArrayLoader",
+          "ctor": [
+            "namespaceName",
+            "propertyId"
+          ],
+          "ezType": "Gs2::UE5::SkillTree::Model::FEzAcquireAction"
+        }
+      ],
+      "element": "AcquireAction",
+      "parent": "Status",
+      "standalone": {
+        "className": "FStatusAcquireActionLoader",
+        "ctor": [
+          "namespaceName",
+          "propertyId",
+          "acquireActionIndex"
+        ],
+        "elementKey": {
+          "kind": "index",
+          "name": "acquireActionIndex"
+        },
+        "ezType": "Gs2::UE5::SkillTree::Model::FEzAcquireAction"
+      }
+    }
+  },
+  "service": "skillTree",
+  "unhostedActions": []
+}

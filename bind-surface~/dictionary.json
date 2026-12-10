@@ -1,0 +1,86 @@
+{
+  "actions": {
+    "Gs2Dictionary:AddLikes": {
+      "domainModel": "User",
+      "ezName": "AddLikes",
+      "loader": null,
+      "stampSheet": false
+    },
+    "Gs2Dictionary:DeleteLikes": {
+      "domainModel": "User",
+      "ezName": "DeleteLikes",
+      "loader": null,
+      "stampSheet": false
+    }
+  },
+  "loaders": {
+    "Entry": {
+      "arrays": [
+        {
+          "className": "FEntryArrayLoader",
+          "ctor": [
+            "namespaceName"
+          ],
+          "ezType": "Gs2::UE5::Dictionary::Model::FEzEntry",
+          "iterator": "Entries",
+          "limit": true
+        }
+      ],
+      "standalone": {
+        "className": "FEntryLoader",
+        "ctor": [
+          "namespaceName",
+          "entryModelName"
+        ],
+        "ezType": "Gs2::UE5::Dictionary::Model::FEzEntry"
+      }
+    },
+    "EntryModel": {
+      "arrays": [
+        {
+          "className": "FEntryModelArrayLoader",
+          "ctor": [
+            "namespaceName"
+          ],
+          "ezType": "Gs2::UE5::Dictionary::Model::FEzEntryModel",
+          "iterator": "EntryModels",
+          "limit": true
+        }
+      ],
+      "standalone": {
+        "className": "FEntryModelLoader",
+        "ctor": [
+          "namespaceName",
+          "entryModelName"
+        ],
+        "ezType": "Gs2::UE5::Dictionary::Model::FEzEntryModel"
+      }
+    },
+    "Like": {
+      "arrays": [
+        {
+          "className": "FLikeArrayLoader",
+          "ctor": [
+            "namespaceName"
+          ],
+          "ezType": "Gs2::UE5::Dictionary::Model::FEzLike",
+          "iterator": "Likes",
+          "limit": true
+        }
+      ],
+      "standalone": {
+        "className": "FLikeLoader",
+        "ctor": [
+          "namespaceName",
+          "entryModelName"
+        ],
+        "ezType": "Gs2::UE5::Dictionary::Model::FEzLike"
+      }
+    }
+  },
+  "service": "dictionary",
+  "unhostedActions": [
+    "AddLikes",
+    "DeleteLikes"
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "actions": {
+    "Gs2Gateway:DeleteFirebaseToken": {
+      "domainModel": "FirebaseToken",
+      "ezName": "DeleteFirebaseToken",
+      "loader": "FirebaseToken",
+      "params": [
+        "duplicationAvoider"
+      ],
+      "stampSheet": false
+    },
+    "Gs2Gateway:SetFirebaseToken": {
+      "domainModel": "FirebaseToken",
+      "ezName": "SetFirebaseToken",
+      "loader": "FirebaseToken",
+      "params": [
+        "token",
+        "locale",
+        "duplicationAvoider"
+      ],
+      "stampSheet": false
+    },
+    "Gs2Gateway:SetUserId": {
+      "domainModel": "WebSocketSession",
+      "ezName": "SetUserId",
+      "loader": "WebSocketSession",
+      "params": [
+        "allowConcurrentAccess",
+        "sessionId",
+        "force",
+        "duplicationAvoider"
+      ],
+      "stampSheet": false
+    }
+  },
+  "loaders": {
+    "FirebaseToken": {
+      "standalone": {
+        "className": "FFirebaseTokenLoader",
+        "ctor": [
+          "namespaceName"
+        ],
+        "ezType": "Gs2::UE5::Gateway::Model::FEzFirebaseToken"
+      }
+    },
+    "WebSocketSession": {
+      "standalone": {
+        "className": "FWebSocketSessionLoader",
+        "ctor": [
+          "namespaceName"
+        ],
+        "ezType": "Gs2::UE5::Gateway::Model::FEzWebSocketSession"
+      }
+    }
+  },
+  "service": "gateway",
+  "unhostedActions": []
+}

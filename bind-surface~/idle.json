@@ -1,0 +1,123 @@
+{
+  "actions": {
+    "Gs2Idle:Prediction": {
+      "domainModel": "Status",
+      "ezName": "Prediction",
+      "loader": "Status",
+      "params": [],
+      "stampSheet": false
+    },
+    "Gs2Idle:Receive": {
+      "domainModel": "Status",
+      "ezName": "Receive",
+      "loader": "CategoryModel",
+      "params": [
+        "duplicationAvoider"
+      ],
+      "stampSheet": true,
+      "studioModel": "CategoryModel"
+    }
+  },
+  "loaders": {
+    "CategoryModel": {
+      "arrays": [
+        {
+          "className": "FCategoryModelArrayLoader",
+          "ctor": [
+            "namespaceName"
+          ],
+          "ezType": "Gs2::UE5::Idle::Model::FEzCategoryModel",
+          "iterator": "CategoryModels",
+          "limit": true
+        }
+      ],
+      "standalone": {
+        "className": "FCategoryModelLoader",
+        "ctor": [
+          "namespaceName",
+          "categoryName"
+        ],
+        "ezType": "Gs2::UE5::Idle::Model::FEzCategoryModel"
+      }
+    },
+    "CategoryModel.acquireActions": {
+      "arrays": [
+        {
+          "className": "FCategoryModelAcquireActionListArrayLoader",
+          "ctor": [
+            "namespaceName",
+            "categoryName"
+          ],
+          "ezType": "Gs2::UE5::Idle::Model::FEzAcquireActionList"
+        }
+      ],
+      "element": "AcquireActionList",
+      "parent": "CategoryModel",
+      "standalone": {
+        "className": "FCategoryModelAcquireActionListLoader",
+        "ctor": [
+          "namespaceName",
+          "categoryName",
+          "acquireActionListIndex"
+        ],
+        "elementKey": {
+          "kind": "index",
+          "name": "acquireActionListIndex"
+        },
+        "ezType": "Gs2::UE5::Idle::Model::FEzAcquireActionList"
+      }
+    },
+    "CategoryModel.acquireActions.acquireActions": {
+      "arrays": [
+        {
+          "className": "FCategoryModelAcquireActionListAcquireActionArrayLoader",
+          "ctor": [
+            "namespaceName",
+            "categoryName",
+            "acquireActionListIndex"
+          ],
+          "ezType": "Gs2::UE5::Idle::Model::FEzAcquireAction"
+        }
+      ],
+      "element": "AcquireAction",
+      "parent": "CategoryModel.acquireActions",
+      "standalone": {
+        "className": "FCategoryModelAcquireActionListAcquireActionLoader",
+        "ctor": [
+          "namespaceName",
+          "categoryName",
+          "acquireActionListIndex",
+          "acquireActionIndex"
+        ],
+        "elementKey": {
+          "kind": "index",
+          "name": "acquireActionIndex"
+        },
+        "ezType": "Gs2::UE5::Idle::Model::FEzAcquireAction"
+      }
+    },
+    "Status": {
+      "arrays": [
+        {
+          "className": "FStatusArrayLoader",
+          "ctor": [
+            "namespaceName"
+          ],
+          "ezType": "Gs2::UE5::Idle::Model::FEzStatus",
+          "iterator": "Statuses",
+          "limit": true
+        }
+      ],
+      "standalone": {
+        "className": "FStatusLoader",
+        "ctor": [
+          "namespaceName",
+          "categoryName"
+        ],
+        "ezType": "Gs2::UE5::Idle::Model::FEzStatus"
+      }
+    }
+  },
+  "service": "idle",
+  "unhostedActions": []
+}

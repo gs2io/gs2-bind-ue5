@@ -1,0 +1,247 @@
+{
+  "actions": {
+    "Gs2Enchant:VerifyRarityParameterStatus": {
+      "domainModel": "RarityParameterStatus",
+      "ezName": "VerifyRarityParameterStatus",
+      "loader": "RarityParameterStatus",
+      "params": [
+        "verifyType",
+        "parameterValueName",
+        "parameterCount",
+        "duplicationAvoider"
+      ],
+      "stampSheet": false
+    }
+  },
+  "loaders": {
+    "BalanceParameterModel": {
+      "arrays": [
+        {
+          "className": "FBalanceParameterModelArrayLoader",
+          "ctor": [
+            "namespaceName"
+          ],
+          "ezType": "Gs2::UE5::Enchant::Model::FEzBalanceParameterModel",
+          "iterator": "BalanceParameterModels",
+          "limit": true
+        }
+      ],
+      "standalone": {
+        "className": "FBalanceParameterModelLoader",
+        "ctor": [
+          "namespaceName",
+          "parameterName"
+        ],
+        "ezType": "Gs2::UE5::Enchant::Model::FEzBalanceParameterModel"
+      }
+    },
+    "BalanceParameterModel.parameters": {
+      "arrays": [
+        {
+          "className": "FBalanceParameterModelBalanceParameterValueModelArrayLoader",
+          "ctor": [
+            "namespaceName",
+            "parameterName"
+          ],
+          "ezType": "Gs2::UE5::Enchant::Model::FEzBalanceParameterValueModel"
+        }
+      ],
+      "element": "BalanceParameterValueModel",
+      "parent": "BalanceParameterModel",
+      "standalone": {
+        "className": "FBalanceParameterModelBalanceParameterValueModelLoader",
+        "ctor": [
+          "namespaceName",
+          "parameterName",
+          "balanceParameterValueModelName"
+        ],
+        "elementKey": {
+          "kind": "member",
+          "name": "balanceParameterValueModelName"
+        },
+        "ezType": "Gs2::UE5::Enchant::Model::FEzBalanceParameterValueModel"
+      }
+    },
+    "BalanceParameterStatus": {
+      "arrays": [
+        {
+          "className": "FBalanceParameterStatusArrayLoader",
+          "ctor": [
+            "namespaceName",
+            "parameterName"
+          ],
+          "ezType": "Gs2::UE5::Enchant::Model::FEzBalanceParameterStatus",
+          "iterator": "BalanceParameterStatuses",
+          "limit": true
+        }
+      ],
+      "standalone": {
+        "className": "FBalanceParameterStatusLoader",
+        "ctor": [
+          "namespaceName",
+          "parameterName",
+          "propertyId"
+        ],
+        "ezType": "Gs2::UE5::Enchant::Model::FEzBalanceParameterStatus"
+      }
+    },
+    "BalanceParameterStatus.parameterValues": {
+      "arrays": [
+        {
+          "className": "FBalanceParameterStatusBalanceParameterValueArrayLoader",
+          "ctor": [
+            "namespaceName",
+            "parameterName",
+            "propertyId"
+          ],
+          "ezType": "Gs2::UE5::Enchant::Model::FEzBalanceParameterValue"
+        }
+      ],
+      "element": "BalanceParameterValue",
+      "parent": "BalanceParameterStatus",
+      "standalone": {
+        "className": "FBalanceParameterStatusBalanceParameterValueLoader",
+        "ctor": [
+          "namespaceName",
+          "parameterName",
+          "propertyId",
+          "balanceParameterValueName"
+        ],
+        "elementKey": {
+          "kind": "member",
+          "name": "balanceParameterValueName"
+        },
+        "ezType": "Gs2::UE5::Enchant::Model::FEzBalanceParameterValue"
+      }
+    },
+    "RarityParameterModel": {
+      "arrays": [
+        {
+          "className": "FRarityParameterModelArrayLoader",
+          "ctor": [
+            "namespaceName"
+          ],
+          "ezType": "Gs2::UE5::Enchant::Model::FEzRarityParameterModel",
+          "iterator": "RarityParameterModels",
+          "limit": true
+        }
+      ],
+      "standalone": {
+        "className": "FRarityParameterModelLoader",
+        "ctor": [
+          "namespaceName",
+          "parameterName"
+        ],
+        "ezType": "Gs2::UE5::Enchant::Model::FEzRarityParameterModel"
+      }
+    },
+    "RarityParameterModel.parameterCounts": {
+      "arrays": [
+        {
+          "className": "FRarityParameterModelRarityParameterCountModelArrayLoader",
+          "ctor": [
+            "namespaceName",
+            "parameterName"
+          ],
+          "ezType": "Gs2::UE5::Enchant::Model::FEzRarityParameterCountModel"
+        }
+      ],
+      "element": "RarityParameterCountModel",
+      "parent": "RarityParameterModel",
+      "standalone": {
+        "className": "FRarityParameterModelRarityParameterCountModelLoader",
+        "ctor": [
+          "namespaceName",
+          "parameterName",
+          "rarityParameterCountModelCount"
+        ],
+        "elementKey": {
+          "kind": "member",
+          "name": "rarityParameterCountModelCount"
+        },
+        "ezType": "Gs2::UE5::Enchant::Model::FEzRarityParameterCountModel"
+      }
+    },
+    "RarityParameterModel.parameters": {
+      "arrays": [
+        {
+          "className": "FRarityParameterModelRarityParameterValueModelArrayLoader",
+          "ctor": [
+            "namespaceName",
+            "parameterName"
+          ],
+          "ezType": "Gs2::UE5::Enchant::Model::FEzRarityParameterValueModel"
+        }
+      ],
+      "element": "RarityParameterValueModel",
+      "parent": "RarityParameterModel",
+      "standalone": {
+        "className": "FRarityParameterModelRarityParameterValueModelLoader",
+        "ctor": [
+          "namespaceName",
+          "parameterName",
+          "rarityParameterValueModelName"
+        ],
+        "elementKey": {
+          "kind": "member",
+          "name": "rarityParameterValueModelName"
+        },
+        "ezType": "Gs2::UE5::Enchant::Model::FEzRarityParameterValueModel"
+      }
+    },
+    "RarityParameterStatus": {
+      "arrays": [
+        {
+          "className": "FRarityParameterStatusArrayLoader",
+          "ctor": [
+            "namespaceName",
+            "parameterName"
+          ],
+          "ezType": "Gs2::UE5::Enchant::Model::FEzRarityParameterStatus",
+          "iterator": "RarityParameterStatuses",
+          "limit": true
+        }
+      ],
+      "standalone": {
+        "className": "FRarityParameterStatusLoader",
+        "ctor": [
+          "namespaceName",
+          "parameterName",
+          "propertyId"
+        ],
+        "ezType": "Gs2::UE5::Enchant::Model::FEzRarityParameterStatus"
+      }
+    },
+    "RarityParameterStatus.parameterValues": {
+      "arrays": [
+        {
+          "className": "FRarityParameterStatusRarityParameterValueArrayLoader",
+          "ctor": [
+            "namespaceName",
+            "parameterName",
+            "propertyId"
+          ],
+          "ezType": "Gs2::UE5::Enchant::Model::FEzRarityParameterValue"
+        }
+      ],
+      "element": "RarityParameterValue",
+      "parent": "RarityParameterStatus",
+      "standalone": {
+        "className": "FRarityParameterStatusRarityParameterValueLoader",
+        "ctor": [
+          "namespaceName",
+          "parameterName",
+          "propertyId",
+          "rarityParameterValueName"
+        ],
+        "elementKey": {
+          "kind": "member",
+          "name": "rarityParameterValueName"
+        },
+        "ezType": "Gs2::UE5::Enchant::Model::FEzRarityParameterValue"
+      }
+    }
+  },
+  "service": "enchant",
+  "unhostedActions": []
+}

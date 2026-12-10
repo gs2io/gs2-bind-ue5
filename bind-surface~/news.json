@@ -1,0 +1,35 @@
+{
+  "actions": {
+    "Gs2News:WantGrant": {
+      "domainModel": "News",
+      "ezName": "GetContentsUrl",
+      "loader": "News",
+      "params": [],
+      "stampSheet": false
+    }
+  },
+  "loaders": {
+    "News": {
+      "arrays": [
+        {
+          "className": "FNewsArrayLoader",
+          "ctor": [
+            "namespaceName"
+          ],
+          "ezType": "Gs2::UE5::News::Model::FEzNews",
+          "iterator": "Newses",
+          "limit": true
+        }
+      ],
+      "standalone": {
+        "className": "FNewsLoader",
+        "ctor": [
+          "namespaceName"
+        ],
+        "ezType": "Gs2::UE5::News::Model::FEzNews"
+      }
+    }
+  },
+  "service": "news",
+  "unhostedActions": []
+}

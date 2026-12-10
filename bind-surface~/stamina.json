@@ -1,0 +1,105 @@
+{
+  "actions": {
+    "Gs2Stamina:ApplyStamina": {
+      "domainModel": "Stamina",
+      "ezName": "Apply",
+      "loader": "Stamina",
+      "params": [
+        "duplicationAvoider"
+      ],
+      "stampSheet": false
+    },
+    "Gs2Stamina:ConsumeStamina": {
+      "domainModel": "Stamina",
+      "ezName": "Consume",
+      "loader": "Stamina",
+      "params": [
+        "consumeValue",
+        "duplicationAvoider"
+      ],
+      "stampSheet": false
+    },
+    "Gs2Stamina:SetMaxValueByStatus": {
+      "domainModel": "Stamina",
+      "ezName": "SetMaxValue",
+      "loader": "Stamina",
+      "params": [
+        "signedStatusBody",
+        "signedStatusSignature",
+        "keyId",
+        "duplicationAvoider"
+      ],
+      "stampSheet": false
+    },
+    "Gs2Stamina:SetRecoverIntervalByStatus": {
+      "domainModel": "Stamina",
+      "ezName": "SetRecoverInterval",
+      "loader": "Stamina",
+      "params": [
+        "signedStatusBody",
+        "signedStatusSignature",
+        "keyId",
+        "duplicationAvoider"
+      ],
+      "stampSheet": false
+    },
+    "Gs2Stamina:SetRecoverValueByStatus": {
+      "domainModel": "Stamina",
+      "ezName": "SetRecoverValue",
+      "loader": "Stamina",
+      "params": [
+        "signedStatusBody",
+        "signedStatusSignature",
+        "keyId",
+        "duplicationAvoider"
+      ],
+      "stampSheet": false
+    }
+  },
+  "loaders": {
+    "Stamina": {
+      "arrays": [
+        {
+          "className": "FStaminaArrayLoader",
+          "ctor": [
+            "namespaceName"
+          ],
+          "ezType": "Gs2::UE5::Stamina::Model::FEzStamina",
+          "iterator": "Staminas",
+          "limit": true
+        }
+      ],
+      "standalone": {
+        "className": "FStaminaLoader",
+        "ctor": [
+          "namespaceName",
+          "staminaName"
+        ],
+        "ezType": "Gs2::UE5::Stamina::Model::FEzStamina"
+      }
+    },
+    "StaminaModel": {
+      "arrays": [
+        {
+          "className": "FStaminaModelArrayLoader",
+          "ctor": [
+            "namespaceName"
+          ],
+          "ezType": "Gs2::UE5::Stamina::Model::FEzStaminaModel",
+          "iterator": "StaminaModels",
+          "limit": true
+        }
+      ],
+      "standalone": {
+        "className": "FStaminaModelLoader",
+        "ctor": [
+          "namespaceName",
+          "staminaName"
+        ],
+        "ezType": "Gs2::UE5::Stamina::Model::FEzStaminaModel"
+      }
+    }
+  },
+  "service": "stamina",
+  "unhostedActions": []
+}

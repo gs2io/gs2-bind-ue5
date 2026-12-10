@@ -1,0 +1,183 @@
+{
+  "actions": {
+    "Gs2LoginReward:MissedReceive": {
+      "domainModel": "Bonus",
+      "ezName": "MissedReceive",
+      "loader": "ReceiveStatus",
+      "params": [
+        "stepNumber",
+        "config",
+        "duplicationAvoider"
+      ],
+      "stampSheet": true,
+      "studioModel": "ReceiveStatus"
+    },
+    "Gs2LoginReward:Receive": {
+      "domainModel": "Bonus",
+      "ezName": "Receive",
+      "loader": "ReceiveStatus",
+      "params": [
+        "config",
+        "duplicationAvoider"
+      ],
+      "stampSheet": true,
+      "studioModel": "ReceiveStatus"
+    }
+  },
+  "loaders": {
+    "BonusModel": {
+      "arrays": [
+        {
+          "className": "FBonusModelArrayLoader",
+          "ctor": [
+            "namespaceName"
+          ],
+          "ezType": "Gs2::UE5::LoginReward::Model::FEzBonusModel",
+          "iterator": "BonusModels",
+          "limit": true
+        }
+      ],
+      "standalone": {
+        "className": "FBonusModelLoader",
+        "ctor": [
+          "namespaceName",
+          "bonusModelName"
+        ],
+        "ezType": "Gs2::UE5::LoginReward::Model::FEzBonusModel"
+      }
+    },
+    "BonusModel.missedReceiveReliefConsumeActions": {
+      "arrays": [
+        {
+          "className": "FBonusModelConsumeActionArrayLoader",
+          "ctor": [
+            "namespaceName",
+            "bonusModelName"
+          ],
+          "ezType": "Gs2::UE5::LoginReward::Model::FEzConsumeAction"
+        }
+      ],
+      "element": "ConsumeAction",
+      "parent": "BonusModel",
+      "standalone": {
+        "className": "FBonusModelConsumeActionLoader",
+        "ctor": [
+          "namespaceName",
+          "bonusModelName",
+          "consumeActionIndex"
+        ],
+        "elementKey": {
+          "kind": "index",
+          "name": "consumeActionIndex"
+        },
+        "ezType": "Gs2::UE5::LoginReward::Model::FEzConsumeAction"
+      }
+    },
+    "BonusModel.missedReceiveReliefVerifyActions": {
+      "arrays": [
+        {
+          "className": "FBonusModelVerifyActionArrayLoader",
+          "ctor": [
+            "namespaceName",
+            "bonusModelName"
+          ],
+          "ezType": "Gs2::UE5::LoginReward::Model::FEzVerifyAction"
+        }
+      ],
+      "element": "VerifyAction",
+      "parent": "BonusModel",
+      "standalone": {
+        "className": "FBonusModelVerifyActionLoader",
+        "ctor": [
+          "namespaceName",
+          "bonusModelName",
+          "verifyActionIndex"
+        ],
+        "elementKey": {
+          "kind": "index",
+          "name": "verifyActionIndex"
+        },
+        "ezType": "Gs2::UE5::LoginReward::Model::FEzVerifyAction"
+      }
+    },
+    "BonusModel.rewards": {
+      "arrays": [
+        {
+          "className": "FBonusModelRewardArrayLoader",
+          "ctor": [
+            "namespaceName",
+            "bonusModelName"
+          ],
+          "ezType": "Gs2::UE5::LoginReward::Model::FEzReward"
+        }
+      ],
+      "element": "Reward",
+      "parent": "BonusModel",
+      "standalone": {
+        "className": "FBonusModelRewardLoader",
+        "ctor": [
+          "namespaceName",
+          "bonusModelName",
+          "rewardIndex"
+        ],
+        "elementKey": {
+          "kind": "index",
+          "name": "rewardIndex"
+        },
+        "ezType": "Gs2::UE5::LoginReward::Model::FEzReward"
+      }
+    },
+    "BonusModel.rewards.acquireActions": {
+      "arrays": [
+        {
+          "className": "FBonusModelRewardAcquireActionArrayLoader",
+          "ctor": [
+            "namespaceName",
+            "bonusModelName",
+            "rewardIndex"
+          ],
+          "ezType": "Gs2::UE5::LoginReward::Model::FEzAcquireAction"
+        }
+      ],
+      "element": "AcquireAction",
+      "parent": "BonusModel.rewards",
+      "standalone": {
+        "className": "FBonusModelRewardAcquireActionLoader",
+        "ctor": [
+          "namespaceName",
+          "bonusModelName",
+          "rewardIndex",
+          "acquireActionIndex"
+        ],
+        "elementKey": {
+          "kind": "index",
+          "name": "acquireActionIndex"
+        },
+        "ezType": "Gs2::UE5::LoginReward::Model::FEzAcquireAction"
+      }
+    },
+    "ReceiveStatus": {
+      "arrays": [
+        {
+          "className": "FReceiveStatusArrayLoader",
+          "ctor": [
+            "namespaceName"
+          ],
+          "ezType": "Gs2::UE5::LoginReward::Model::FEzReceiveStatus",
+          "iterator": "ReceiveStatuses",
+          "limit": true
+        }
+      ],
+      "standalone": {
+        "className": "FReceiveStatusLoader",
+        "ctor": [
+          "namespaceName",
+          "bonusModelName"
+        ],
+        "ezType": "Gs2::UE5::LoginReward::Model::FEzReceiveStatus"
+      }
+    }
+  },
+  "service": "loginReward",
+  "unhostedActions": []
+}

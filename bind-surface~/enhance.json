@@ -1,0 +1,208 @@
+{
+  "actions": {
+    "Gs2Enhance:DeleteProgress": {
+      "domainModel": "Progress",
+      "ezName": "DeleteProgress",
+      "loader": "Progress",
+      "params": [
+        "duplicationAvoider"
+      ],
+      "stampSheet": false
+    },
+    "Gs2Enhance:DirectEnhance": {
+      "domainModel": "Enhance",
+      "ezName": "Enhance",
+      "loader": "RateModel",
+      "params": [
+        "targetItemSetId",
+        "materials",
+        "config",
+        "duplicationAvoider"
+      ],
+      "stampSheet": true,
+      "studioModel": "RateModel"
+    },
+    "Gs2Enhance:End": {
+      "domainModel": "Progress",
+      "ezName": "End",
+      "loader": "RateModel",
+      "params": [
+        "config",
+        "duplicationAvoider"
+      ],
+      "stampSheet": true,
+      "studioModel": "RateModel"
+    },
+    "Gs2Enhance:Start": {
+      "domainModel": "Progress",
+      "ezName": "Start",
+      "loader": "RateModel",
+      "params": [
+        "targetItemSetId",
+        "materials",
+        "force",
+        "config",
+        "duplicationAvoider"
+      ],
+      "stampSheet": true,
+      "studioModel": "RateModel"
+    },
+    "Gs2Enhance:Unleash": {
+      "domainModel": "Enhance",
+      "ezName": "Unleash",
+      "loader": "RateModel",
+      "params": [
+        "targetItemSetId",
+        "materials",
+        "recipeName",
+        "recipeMaterials",
+        "config",
+        "duplicationAvoider"
+      ],
+      "stampSheet": true,
+      "studioModel": "RateModel"
+    }
+  },
+  "loaders": {
+    "Progress": {
+      "standalone": {
+        "className": "FProgressLoader",
+        "ctor": [
+          "namespaceName"
+        ],
+        "ezType": "Gs2::UE5::Enhance::Model::FEzProgress"
+      }
+    },
+    "RateModel": {
+      "arrays": [
+        {
+          "className": "FRateModelArrayLoader",
+          "ctor": [
+            "namespaceName"
+          ],
+          "ezType": "Gs2::UE5::Enhance::Model::FEzRateModel",
+          "iterator": "RateModels",
+          "limit": true
+        }
+      ],
+      "standalone": {
+        "className": "FRateModelLoader",
+        "ctor": [
+          "namespaceName",
+          "rateName"
+        ],
+        "ezType": "Gs2::UE5::Enhance::Model::FEzRateModel"
+      }
+    },
+    "UnleashRateModel": {
+      "arrays": [
+        {
+          "className": "FUnleashRateModelArrayLoader",
+          "ctor": [
+            "namespaceName"
+          ],
+          "ezType": "Gs2::UE5::Enhance::Model::FEzUnleashRateModel",
+          "iterator": "UnleashRateModels",
+          "limit": true
+        }
+      ],
+      "standalone": {
+        "className": "FUnleashRateModelLoader",
+        "ctor": [
+          "namespaceName",
+          "rateName"
+        ],
+        "ezType": "Gs2::UE5::Enhance::Model::FEzUnleashRateModel"
+      }
+    },
+    "UnleashRateModel.gradeEntries": {
+      "arrays": [
+        {
+          "className": "FUnleashRateModelUnleashRateEntryModelArrayLoader",
+          "ctor": [
+            "namespaceName",
+            "rateName"
+          ],
+          "ezType": "Gs2::UE5::Enhance::Model::FEzUnleashRateEntryModel"
+        }
+      ],
+      "element": "UnleashRateEntryModel",
+      "parent": "UnleashRateModel",
+      "standalone": {
+        "className": "FUnleashRateModelUnleashRateEntryModelLoader",
+        "ctor": [
+          "namespaceName",
+          "rateName",
+          "unleashRateEntryModelGradeValue"
+        ],
+        "elementKey": {
+          "kind": "member",
+          "name": "unleashRateEntryModelGradeValue"
+        },
+        "ezType": "Gs2::UE5::Enhance::Model::FEzUnleashRateEntryModel"
+      }
+    },
+    "UnleashRateModel.gradeEntries.recipes": {
+      "arrays": [
+        {
+          "className": "FUnleashRateModelUnleashRateEntryModelUnleashRecipeArrayLoader",
+          "ctor": [
+            "namespaceName",
+            "rateName",
+            "unleashRateEntryModelGradeValue"
+          ],
+          "ezType": "Gs2::UE5::Enhance::Model::FEzUnleashRecipe"
+        }
+      ],
+      "element": "UnleashRecipe",
+      "parent": "UnleashRateModel.gradeEntries",
+      "standalone": {
+        "className": "FUnleashRateModelUnleashRateEntryModelUnleashRecipeLoader",
+        "ctor": [
+          "namespaceName",
+          "rateName",
+          "unleashRateEntryModelGradeValue",
+          "unleashRecipeName"
+        ],
+        "elementKey": {
+          "kind": "member",
+          "name": "unleashRecipeName"
+        },
+        "ezType": "Gs2::UE5::Enhance::Model::FEzUnleashRecipe"
+      }
+    },
+    "UnleashRateModel.gradeEntries.recipes.materials": {
+      "arrays": [
+        {
+          "className": "FUnleashRateModelUnleashRateEntryModelUnleashRecipeUnleashMaterialArrayLoader",
+          "ctor": [
+            "namespaceName",
+            "rateName",
+            "unleashRateEntryModelGradeValue",
+            "unleashRecipeName"
+          ],
+          "ezType": "Gs2::UE5::Enhance::Model::FEzUnleashMaterial"
+        }
+      ],
+      "element": "UnleashMaterial",
+      "parent": "UnleashRateModel.gradeEntries.recipes",
+      "standalone": {
+        "className": "FUnleashRateModelUnleashRateEntryModelUnleashRecipeUnleashMaterialLoader",
+        "ctor": [
+          "namespaceName",
+          "rateName",
+          "unleashRateEntryModelGradeValue",
+          "unleashRecipeName",
+          "unleashMaterialName"
+        ],
+        "elementKey": {
+          "kind": "member",
+          "name": "unleashMaterialName"
+        },
+        "ezType": "Gs2::UE5::Enhance::Model::FEzUnleashMaterial"
+      }
+    }
+  },
+  "service": "enhance",
+  "unhostedActions": []
+}

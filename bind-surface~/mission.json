@@ -1,0 +1,315 @@
+{
+  "actions": {
+    "Gs2Mission:BatchComplete": {
+      "domainModel": "Complete",
+      "ezName": "BatchReceiveRewards",
+      "loader": "MissionGroupModel",
+      "params": [
+        "missionTaskNames",
+        "config",
+        "duplicationAvoider"
+      ],
+      "stampSheet": true,
+      "studioModel": "MissionGroupModel"
+    },
+    "Gs2Mission:Complete": {
+      "domainModel": "Complete",
+      "ezName": "ReceiveRewards",
+      "loader": "MissionTaskModel",
+      "params": [
+        "config",
+        "duplicationAvoider"
+      ],
+      "stampSheet": true,
+      "studioModel": "MissionTaskModel"
+    },
+    "Gs2Mission:DecreaseCounter": {
+      "domainModel": "Counter",
+      "ezName": "DecreaseCounter",
+      "loader": "Counter",
+      "params": [
+        "value",
+        "duplicationAvoider"
+      ],
+      "stampSheet": false
+    },
+    "Gs2Mission:DeleteCounter": {
+      "domainModel": "Counter",
+      "ezName": "DeleteCounter",
+      "loader": "Counter",
+      "params": [
+        "duplicationAvoider"
+      ],
+      "stampSheet": false
+    },
+    "Gs2Mission:EvaluateComplete": {
+      "domainModel": "Complete",
+      "ezName": "EvaluateComplete",
+      "loader": "Complete",
+      "params": [
+        "duplicationAvoider"
+      ],
+      "stampSheet": false
+    },
+    "Gs2Mission:ResetCounter": {
+      "domainModel": "Counter",
+      "ezName": "ResetCounter",
+      "loader": "Counter",
+      "params": [
+        "scopes",
+        "duplicationAvoider"
+      ],
+      "stampSheet": false
+    }
+  },
+  "loaders": {
+    "Complete": {
+      "arrays": [
+        {
+          "className": "FCompleteArrayLoader",
+          "ctor": [
+            "namespaceName"
+          ],
+          "ezType": "Gs2::UE5::Mission::Model::FEzComplete",
+          "iterator": "Completes",
+          "limit": true
+        }
+      ],
+      "standalone": {
+        "className": "FCompleteLoader",
+        "ctor": [
+          "namespaceName",
+          "missionGroupName"
+        ],
+        "ezType": "Gs2::UE5::Mission::Model::FEzComplete"
+      }
+    },
+    "Counter": {
+      "arrays": [
+        {
+          "className": "FCounterArrayLoader",
+          "ctor": [
+            "namespaceName"
+          ],
+          "ezType": "Gs2::UE5::Mission::Model::FEzCounter",
+          "iterator": "Counters",
+          "limit": true
+        }
+      ],
+      "standalone": {
+        "className": "FCounterLoader",
+        "ctor": [
+          "namespaceName",
+          "counterName"
+        ],
+        "ezType": "Gs2::UE5::Mission::Model::FEzCounter"
+      }
+    },
+    "Counter.values": {
+      "arrays": [
+        {
+          "className": "FCounterScopedValueArrayLoader",
+          "ctor": [
+            "namespaceName",
+            "counterName"
+          ],
+          "ezType": "Gs2::UE5::Mission::Model::FEzScopedValue"
+        }
+      ],
+      "element": "ScopedValue",
+      "parent": "Counter",
+      "standalone": {
+        "className": "FCounterScopedValueLoader",
+        "ctor": [
+          "namespaceName",
+          "counterName",
+          "scopedValueIndex"
+        ],
+        "elementKey": {
+          "kind": "index",
+          "name": "scopedValueIndex"
+        },
+        "ezType": "Gs2::UE5::Mission::Model::FEzScopedValue"
+      }
+    },
+    "CounterModel": {
+      "arrays": [
+        {
+          "className": "FCounterModelArrayLoader",
+          "ctor": [
+            "namespaceName"
+          ],
+          "ezType": "Gs2::UE5::Mission::Model::FEzCounterModel",
+          "iterator": "CounterModels",
+          "limit": true
+        }
+      ],
+      "standalone": {
+        "className": "FCounterModelLoader",
+        "ctor": [
+          "namespaceName",
+          "counterName"
+        ],
+        "ezType": "Gs2::UE5::Mission::Model::FEzCounterModel"
+      }
+    },
+    "CounterModel.scopes": {
+      "arrays": [
+        {
+          "className": "FCounterModelCounterScopeModelArrayLoader",
+          "ctor": [
+            "namespaceName",
+            "counterName"
+          ],
+          "ezType": "Gs2::UE5::Mission::Model::FEzCounterScopeModel"
+        }
+      ],
+      "element": "CounterScopeModel",
+      "parent": "CounterModel",
+      "standalone": {
+        "className": "FCounterModelCounterScopeModelLoader",
+        "ctor": [
+          "namespaceName",
+          "counterName",
+          "counterScopeModelIndex"
+        ],
+        "elementKey": {
+          "kind": "index",
+          "name": "counterScopeModelIndex"
+        },
+        "ezType": "Gs2::UE5::Mission::Model::FEzCounterScopeModel"
+      }
+    },
+    "MissionGroupModel": {
+      "arrays": [
+        {
+          "className": "FMissionGroupModelArrayLoader",
+          "ctor": [
+            "namespaceName"
+          ],
+          "ezType": "Gs2::UE5::Mission::Model::FEzMissionGroupModel",
+          "iterator": "MissionGroupModels",
+          "limit": true
+        }
+      ],
+      "standalone": {
+        "className": "FMissionGroupModelLoader",
+        "ctor": [
+          "namespaceName",
+          "missionGroupName"
+        ],
+        "ezType": "Gs2::UE5::Mission::Model::FEzMissionGroupModel"
+      }
+    },
+    "MissionGroupModel.tasks": {
+      "arrays": [
+        {
+          "className": "FMissionGroupModelMissionTaskModelArrayLoader",
+          "ctor": [
+            "namespaceName",
+            "missionGroupName"
+          ],
+          "ezType": "Gs2::UE5::Mission::Model::FEzMissionTaskModel"
+        }
+      ],
+      "element": "MissionTaskModel",
+      "parent": "MissionGroupModel",
+      "standalone": {
+        "className": "FMissionGroupModelMissionTaskModelLoader",
+        "ctor": [
+          "namespaceName",
+          "missionGroupName",
+          "missionTaskModelIndex"
+        ],
+        "elementKey": {
+          "kind": "index",
+          "name": "missionTaskModelIndex"
+        },
+        "ezType": "Gs2::UE5::Mission::Model::FEzMissionTaskModel"
+      }
+    },
+    "MissionTaskModel": {
+      "arrays": [
+        {
+          "className": "FMissionTaskModelArrayLoader",
+          "ctor": [
+            "namespaceName",
+            "missionGroupName"
+          ],
+          "ezType": "Gs2::UE5::Mission::Model::FEzMissionTaskModel",
+          "iterator": "MissionTaskModels",
+          "limit": true
+        }
+      ],
+      "standalone": {
+        "className": "FMissionTaskModelLoader",
+        "ctor": [
+          "namespaceName",
+          "missionGroupName",
+          "missionTaskName"
+        ],
+        "ezType": "Gs2::UE5::Mission::Model::FEzMissionTaskModel"
+      }
+    },
+    "MissionTaskModel.completeAcquireActions": {
+      "arrays": [
+        {
+          "className": "FMissionTaskModelAcquireActionArrayLoader",
+          "ctor": [
+            "namespaceName",
+            "missionGroupName",
+            "missionTaskName"
+          ],
+          "ezType": "Gs2::UE5::Mission::Model::FEzAcquireAction"
+        }
+      ],
+      "element": "AcquireAction",
+      "parent": "MissionTaskModel",
+      "standalone": {
+        "className": "FMissionTaskModelAcquireActionLoader",
+        "ctor": [
+          "namespaceName",
+          "missionGroupName",
+          "missionTaskName",
+          "acquireActionIndex"
+        ],
+        "elementKey": {
+          "kind": "index",
+          "name": "acquireActionIndex"
+        },
+        "ezType": "Gs2::UE5::Mission::Model::FEzAcquireAction"
+      }
+    },
+    "MissionTaskModel.verifyCompleteConsumeActions": {
+      "arrays": [
+        {
+          "className": "FMissionTaskModelVerifyActionArrayLoader",
+          "ctor": [
+            "namespaceName",
+            "missionGroupName",
+            "missionTaskName"
+          ],
+          "ezType": "Gs2::UE5::Mission::Model::FEzVerifyAction"
+        }
+      ],
+      "element": "VerifyAction",
+      "parent": "MissionTaskModel",
+      "standalone": {
+        "className": "FMissionTaskModelVerifyActionLoader",
+        "ctor": [
+          "namespaceName",
+          "missionGroupName",
+          "missionTaskName",
+          "verifyActionIndex"
+        ],
+        "elementKey": {
+          "kind": "index",
+          "name": "verifyActionIndex"
+        },
+        "ezType": "Gs2::UE5::Mission::Model::FEzVerifyAction"
+      }
+    }
+  },
+  "service": "mission",
+  "unhostedActions": []
+}

@@ -1,0 +1,185 @@
+{
+  "actions": {
+    "Gs2Chat:CreateRoom": {
+      "domainModel": "User",
+      "ezName": "CreateRoom",
+      "loader": null,
+      "stampSheet": false
+    },
+    "Gs2Chat:DeleteRoom": {
+      "domainModel": "Room",
+      "ezName": "DeleteRoom",
+      "loader": "Room",
+      "params": [
+        "duplicationAvoider"
+      ],
+      "stampSheet": false
+    },
+    "Gs2Chat:Post": {
+      "domainModel": "Room",
+      "ezName": "Post",
+      "loader": "Room",
+      "params": [
+        "metadata",
+        "category",
+        "duplicationAvoider"
+      ],
+      "stampSheet": false
+    },
+    "Gs2Chat:Subscribe": {
+      "domainModel": "Subscribe",
+      "ezName": "Subscribe",
+      "loader": "Subscribe",
+      "methodName": "SubscribeAction",
+      "params": [
+        "notificationTypes",
+        "duplicationAvoider"
+      ],
+      "stampSheet": false
+    },
+    "Gs2Chat:Unsubscribe": {
+      "domainModel": "Subscribe",
+      "ezName": "Unsubscribe",
+      "loader": "Subscribe",
+      "params": [
+        "duplicationAvoider"
+      ],
+      "stampSheet": false
+    },
+    "Gs2Chat:UpdateNotificationType": {
+      "domainModel": "Subscribe",
+      "ezName": "UpdateSubscribeSetting",
+      "loader": "Subscribe",
+      "params": [
+        "notificationTypes",
+        "duplicationAvoider"
+      ],
+      "stampSheet": false
+    }
+  },
+  "loaders": {
+    "CategoryModel": {
+      "arrays": [
+        {
+          "className": "FCategoryModelArrayLoader",
+          "ctor": [
+            "namespaceName"
+          ],
+          "ezType": "Gs2::UE5::Chat::Model::FEzCategoryModel",
+          "iterator": "CategoryModels",
+          "limit": true
+        }
+      ],
+      "standalone": {
+        "className": "FCategoryModelLoader",
+        "ctor": [
+          "namespaceName",
+          "category"
+        ],
+        "ezType": "Gs2::UE5::Chat::Model::FEzCategoryModel"
+      }
+    },
+    "Message": {
+      "arrays": [
+        {
+          "className": "FLatestMessageArrayLoader",
+          "ctor": [
+            "namespaceName",
+            "roomName",
+            "password",
+            "category"
+          ],
+          "ezType": "Gs2::UE5::Chat::Model::FEzMessage",
+          "iterator": "LatestMessages",
+          "limit": true
+        },
+        {
+          "className": "FMessageArrayLoader",
+          "ctor": [
+            "namespaceName",
+            "roomName",
+            "password",
+            "category"
+          ],
+          "ezType": "Gs2::UE5::Chat::Model::FEzMessage",
+          "iterator": "Messages",
+          "limit": true
+        }
+      ],
+      "standalone": {
+        "className": "FMessageLoader",
+        "ctor": [
+          "namespaceName",
+          "roomName",
+          "messageName",
+          "password"
+        ],
+        "ezType": "Gs2::UE5::Chat::Model::FEzMessage"
+      }
+    },
+    "Room": {
+      "standalone": {
+        "className": "FRoomLoader",
+        "ctor": [
+          "namespaceName",
+          "roomName",
+          "password"
+        ],
+        "ezType": "Gs2::UE5::Chat::Model::FEzRoom"
+      }
+    },
+    "Subscribe": {
+      "arrays": [
+        {
+          "className": "FSubscribeArrayLoader",
+          "ctor": [
+            "namespaceName",
+            "roomNamePrefix"
+          ],
+          "ezType": "Gs2::UE5::Chat::Model::FEzSubscribe",
+          "iterator": "Subscribes",
+          "limit": true
+        }
+      ],
+      "standalone": {
+        "className": "FSubscribeLoader",
+        "ctor": [
+          "namespaceName",
+          "roomName"
+        ],
+        "ezType": "Gs2::UE5::Chat::Model::FEzSubscribe"
+      }
+    },
+    "Subscribe.notificationTypes": {
+      "arrays": [
+        {
+          "className": "FSubscribeNotificationTypeArrayLoader",
+          "ctor": [
+            "namespaceName",
+            "roomName"
+          ],
+          "ezType": "Gs2::UE5::Chat::Model::FEzNotificationType"
+        }
+      ],
+      "element": "NotificationType",
+      "parent": "Subscribe",
+      "standalone": {
+        "className": "FSubscribeNotificationTypeLoader",
+        "ctor": [
+          "namespaceName",
+          "roomName",
+          "notificationTypeCategory"
+        ],
+        "elementKey": {
+          "kind": "member",
+          "name": "notificationTypeCategory"
+        },
+        "ezType": "Gs2::UE5::Chat::Model::FEzNotificationType"
+      }
+    }
+  },
+  "service": "chat",
+  "unhostedActions": [
+    "CreateRoom"
+  ]
+}

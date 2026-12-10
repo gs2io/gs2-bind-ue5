@@ -1,0 +1,129 @@
+{
+  "actions": {
+    "Gs2Lottery:ResetBox": {
+      "domainModel": "BoxItems",
+      "ezName": "ResetBox",
+      "loader": "BoxItems",
+      "params": [
+        "duplicationAvoider"
+      ],
+      "stampSheet": false
+    }
+  },
+  "loaders": {
+    "BoxItems": {
+      "arrays": [
+        {
+          "className": "FBoxItemsArrayLoader",
+          "ctor": [
+            "namespaceName"
+          ],
+          "ezType": "Gs2::UE5::Lottery::Model::FEzBoxItems",
+          "iterator": "Boxes",
+          "limit": true
+        }
+      ],
+      "standalone": {
+        "className": "FBoxItemsLoader",
+        "ctor": [
+          "namespaceName",
+          "prizeTableName"
+        ],
+        "ezType": "Gs2::UE5::Lottery::Model::FEzBoxItems"
+      }
+    },
+    "BoxItems.items": {
+      "arrays": [
+        {
+          "className": "FBoxItemsBoxItemArrayLoader",
+          "ctor": [
+            "namespaceName",
+            "prizeTableName"
+          ],
+          "ezType": "Gs2::UE5::Lottery::Model::FEzBoxItem"
+        }
+      ],
+      "element": "BoxItem",
+      "parent": "BoxItems",
+      "standalone": {
+        "className": "FBoxItemsBoxItemLoader",
+        "ctor": [
+          "namespaceName",
+          "prizeTableName",
+          "boxItemIndex"
+        ],
+        "elementKey": {
+          "kind": "index",
+          "name": "boxItemIndex"
+        },
+        "ezType": "Gs2::UE5::Lottery::Model::FEzBoxItem"
+      }
+    },
+    "BoxItems.items.acquireActions": {
+      "arrays": [
+        {
+          "className": "FBoxItemsBoxItemAcquireActionArrayLoader",
+          "ctor": [
+            "namespaceName",
+            "prizeTableName",
+            "boxItemIndex"
+          ],
+          "ezType": "Gs2::UE5::Lottery::Model::FEzAcquireAction"
+        }
+      ],
+      "element": "AcquireAction",
+      "parent": "BoxItems.items",
+      "standalone": {
+        "className": "FBoxItemsBoxItemAcquireActionLoader",
+        "ctor": [
+          "namespaceName",
+          "prizeTableName",
+          "boxItemIndex",
+          "acquireActionIndex"
+        ],
+        "elementKey": {
+          "kind": "index",
+          "name": "acquireActionIndex"
+        },
+        "ezType": "Gs2::UE5::Lottery::Model::FEzAcquireAction"
+      }
+    },
+    "LotteryModel": {
+      "arrays": [
+        {
+          "className": "FLotteryModelArrayLoader",
+          "ctor": [
+            "namespaceName"
+          ],
+          "ezType": "Gs2::UE5::Lottery::Model::FEzLotteryModel",
+          "iterator": "LotteryModels",
+          "limit": true
+        }
+      ],
+      "standalone": {
+        "className": "FLotteryModelLoader",
+        "ctor": [
+          "namespaceName",
+          "lotteryName"
+        ],
+        "ezType": "Gs2::UE5::Lottery::Model::FEzLotteryModel"
+      }
+    },
+    "Probability": {
+      "arrays": [
+        {
+          "className": "FProbabilityArrayLoader",
+          "ctor": [
+            "namespaceName",
+            "lotteryName"
+          ],
+          "ezType": "Gs2::UE5::Lottery::Model::FEzProbability",
+          "iterator": "Probabilities",
+          "limit": true
+        }
+      ]
+    }
+  },
+  "service": "lottery",
+  "unhostedActions": []
+}

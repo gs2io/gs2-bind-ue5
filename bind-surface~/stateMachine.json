@@ -1,0 +1,141 @@
+{
+  "actions": {
+    "Gs2StateMachine:Emit": {
+      "domainModel": "Status",
+      "ezName": "Emit",
+      "loader": "Status",
+      "params": [
+        "eventName",
+        "args",
+        "duplicationAvoider"
+      ],
+      "stampSheet": false
+    },
+    "Gs2StateMachine:ExitStateMachine": {
+      "domainModel": "Status",
+      "ezName": "Exit",
+      "loader": "Status",
+      "params": [
+        "duplicationAvoider"
+      ],
+      "stampSheet": false
+    },
+    "Gs2StateMachine:Report": {
+      "domainModel": "Status",
+      "ezName": "Report",
+      "loader": "Status",
+      "params": [
+        "events",
+        "duplicationAvoider"
+      ],
+      "stampSheet": false
+    }
+  },
+  "loaders": {
+    "Status": {
+      "arrays": [
+        {
+          "className": "FStatusArrayLoader",
+          "ctor": [
+            "namespaceName",
+            "status"
+          ],
+          "ezType": "Gs2::UE5::StateMachine::Model::FEzStatus",
+          "iterator": "Statuses",
+          "limit": true
+        }
+      ],
+      "standalone": {
+        "className": "FStatusLoader",
+        "ctor": [
+          "namespaceName",
+          "statusName"
+        ],
+        "ezType": "Gs2::UE5::StateMachine::Model::FEzStatus"
+      }
+    },
+    "Status.randomStatus.used": {
+      "arrays": [
+        {
+          "className": "FStatusRandomStatusRandomUsedArrayLoader",
+          "ctor": [
+            "namespaceName",
+            "statusName"
+          ],
+          "ezType": "Gs2::UE5::StateMachine::Model::FEzRandomUsed"
+        }
+      ],
+      "element": "RandomUsed",
+      "parent": "Status.randomStatus",
+      "standalone": {
+        "className": "FStatusRandomStatusRandomUsedLoader",
+        "ctor": [
+          "namespaceName",
+          "statusName",
+          "randomUsedCategory"
+        ],
+        "elementKey": {
+          "kind": "member",
+          "name": "randomUsedCategory"
+        },
+        "ezType": "Gs2::UE5::StateMachine::Model::FEzRandomUsed"
+      }
+    },
+    "Status.stacks": {
+      "arrays": [
+        {
+          "className": "FStatusStackEntryArrayLoader",
+          "ctor": [
+            "namespaceName",
+            "statusName"
+          ],
+          "ezType": "Gs2::UE5::StateMachine::Model::FEzStackEntry"
+        }
+      ],
+      "element": "StackEntry",
+      "parent": "Status",
+      "standalone": {
+        "className": "FStatusStackEntryLoader",
+        "ctor": [
+          "namespaceName",
+          "statusName",
+          "stackEntryIndex"
+        ],
+        "elementKey": {
+          "kind": "index",
+          "name": "stackEntryIndex"
+        },
+        "ezType": "Gs2::UE5::StateMachine::Model::FEzStackEntry"
+      }
+    },
+    "Status.variables": {
+      "arrays": [
+        {
+          "className": "FStatusVariableArrayLoader",
+          "ctor": [
+            "namespaceName",
+            "statusName"
+          ],
+          "ezType": "Gs2::UE5::StateMachine::Model::FEzVariable"
+        }
+      ],
+      "element": "Variable",
+      "parent": "Status",
+      "standalone": {
+        "className": "FStatusVariableLoader",
+        "ctor": [
+          "namespaceName",
+          "statusName",
+          "variableIndex"
+        ],
+        "elementKey": {
+          "kind": "index",
+          "name": "variableIndex"
+        },
+        "ezType": "Gs2::UE5::StateMachine::Model::FEzVariable"
+      }
+    }
+  },
+  "service": "stateMachine",
+  "unhostedActions": []
+}

@@ -1,0 +1,451 @@
+{
+  "actions": {
+    "Gs2Ranking2:PutClusterRankingScore": {
+      "domainModel": "ClusterRankingSeason",
+      "ezName": "PutClusterRanking",
+      "loader": null,
+      "stampSheet": false
+    },
+    "Gs2Ranking2:PutGlobalRankingScore": {
+      "domainModel": "GlobalRankingSeason",
+      "ezName": "PutGlobalRanking",
+      "loader": null,
+      "stampSheet": false
+    },
+    "Gs2Ranking2:PutSubscribeRankingScore": {
+      "domainModel": "SubscribeRankingSeason",
+      "ezName": "PutSubscribeRanking",
+      "loader": null,
+      "stampSheet": false
+    },
+    "Gs2Ranking2:ReceiveClusterRankingReceivedReward": {
+      "domainModel": "ClusterRankingReceivedReward",
+      "ezName": "ReceiveClusterRankingReward",
+      "loader": "ClusterRankingReceivedReward",
+      "params": [
+        "config",
+        "duplicationAvoider"
+      ],
+      "stampSheet": true,
+      "studioModel": "ClusterRankingReceivedReward"
+    },
+    "Gs2Ranking2:ReceiveGlobalRankingReceivedReward": {
+      "domainModel": "GlobalRankingReceivedReward",
+      "ezName": "ReceiveGlobalRankingReward",
+      "loader": "GlobalRankingReceivedReward",
+      "params": [
+        "config",
+        "duplicationAvoider"
+      ],
+      "stampSheet": true,
+      "studioModel": "GlobalRankingReceivedReward"
+    }
+  },
+  "loaders": {
+    "ClusterRankingData": {
+      "arrays": [
+        {
+          "className": "FClusterRankingDataArrayLoader",
+          "ctor": [
+            "namespaceName",
+            "rankingName",
+            "clusterName",
+            "season"
+          ],
+          "ezType": "Gs2::UE5::Ranking2::Model::FEzClusterRankingData",
+          "iterator": "ClusterRankings",
+          "limit": true
+        }
+      ],
+      "standalone": {
+        "className": "FClusterRankingDataLoader",
+        "ctor": [
+          "namespaceName",
+          "rankingName",
+          "clusterName",
+          "scorerUserId",
+          "season"
+        ],
+        "ezType": "Gs2::UE5::Ranking2::Model::FEzClusterRankingData"
+      }
+    },
+    "ClusterRankingModel": {
+      "arrays": [
+        {
+          "className": "FClusterRankingModelArrayLoader",
+          "ctor": [
+            "namespaceName"
+          ],
+          "ezType": "Gs2::UE5::Ranking2::Model::FEzClusterRankingModel",
+          "iterator": "ClusterRankingModels",
+          "limit": true
+        }
+      ],
+      "standalone": {
+        "className": "FClusterRankingModelLoader",
+        "ctor": [
+          "namespaceName",
+          "rankingName"
+        ],
+        "ezType": "Gs2::UE5::Ranking2::Model::FEzClusterRankingModel"
+      }
+    },
+    "ClusterRankingModel.rankingRewards": {
+      "arrays": [
+        {
+          "className": "FClusterRankingModelRankingRewardArrayLoader",
+          "ctor": [
+            "namespaceName",
+            "rankingName"
+          ],
+          "ezType": "Gs2::UE5::Ranking2::Model::FEzRankingReward"
+        }
+      ],
+      "element": "RankingReward",
+      "parent": "ClusterRankingModel",
+      "standalone": {
+        "className": "FClusterRankingModelRankingRewardLoader",
+        "ctor": [
+          "namespaceName",
+          "rankingName",
+          "rankingRewardThresholdRank"
+        ],
+        "elementKey": {
+          "kind": "member",
+          "name": "rankingRewardThresholdRank"
+        },
+        "ezType": "Gs2::UE5::Ranking2::Model::FEzRankingReward"
+      }
+    },
+    "ClusterRankingModel.rankingRewards.acquireActions": {
+      "arrays": [
+        {
+          "className": "FClusterRankingModelRankingRewardAcquireActionArrayLoader",
+          "ctor": [
+            "namespaceName",
+            "rankingName",
+            "rankingRewardThresholdRank"
+          ],
+          "ezType": "Gs2::UE5::Ranking2::Model::FEzAcquireAction"
+        }
+      ],
+      "element": "AcquireAction",
+      "parent": "ClusterRankingModel.rankingRewards",
+      "standalone": {
+        "className": "FClusterRankingModelRankingRewardAcquireActionLoader",
+        "ctor": [
+          "namespaceName",
+          "rankingName",
+          "rankingRewardThresholdRank",
+          "acquireActionIndex"
+        ],
+        "elementKey": {
+          "kind": "index",
+          "name": "acquireActionIndex"
+        },
+        "ezType": "Gs2::UE5::Ranking2::Model::FEzAcquireAction"
+      }
+    },
+    "ClusterRankingReceivedReward": {
+      "arrays": [
+        {
+          "className": "FClusterRankingReceivedRewardArrayLoader",
+          "ctor": [
+            "namespaceName",
+            "rankingName",
+            "clusterName",
+            "season"
+          ],
+          "ezType": "Gs2::UE5::Ranking2::Model::FEzClusterRankingReceivedReward",
+          "iterator": "ClusterRankingReceivedRewards",
+          "limit": true
+        }
+      ],
+      "standalone": {
+        "className": "FClusterRankingReceivedRewardLoader",
+        "ctor": [
+          "namespaceName",
+          "rankingName",
+          "clusterName",
+          "season"
+        ],
+        "ezType": "Gs2::UE5::Ranking2::Model::FEzClusterRankingReceivedReward"
+      }
+    },
+    "ClusterRankingScore": {
+      "arrays": [
+        {
+          "className": "FClusterRankingScoreArrayLoader",
+          "ctor": [
+            "namespaceName",
+            "rankingName",
+            "clusterName",
+            "season"
+          ],
+          "ezType": "Gs2::UE5::Ranking2::Model::FEzClusterRankingScore",
+          "iterator": "ClusterRankingScores",
+          "limit": true
+        }
+      ],
+      "standalone": {
+        "className": "FClusterRankingScoreLoader",
+        "ctor": [
+          "namespaceName",
+          "rankingName",
+          "clusterName",
+          "season"
+        ],
+        "ezType": "Gs2::UE5::Ranking2::Model::FEzClusterRankingScore"
+      }
+    },
+    "GlobalRankingData": {
+      "arrays": [
+        {
+          "className": "FGlobalRankingDataArrayLoader",
+          "ctor": [
+            "namespaceName",
+            "rankingName",
+            "season"
+          ],
+          "ezType": "Gs2::UE5::Ranking2::Model::FEzGlobalRankingData",
+          "iterator": "GlobalRankings",
+          "limit": true
+        }
+      ],
+      "standalone": {
+        "className": "FGlobalRankingDataLoader",
+        "ctor": [
+          "namespaceName",
+          "rankingName",
+          "scorerUserId",
+          "season"
+        ],
+        "ezType": "Gs2::UE5::Ranking2::Model::FEzGlobalRankingData"
+      }
+    },
+    "GlobalRankingModel": {
+      "arrays": [
+        {
+          "className": "FGlobalRankingModelArrayLoader",
+          "ctor": [
+            "namespaceName"
+          ],
+          "ezType": "Gs2::UE5::Ranking2::Model::FEzGlobalRankingModel",
+          "iterator": "GlobalRankingModels",
+          "limit": true
+        }
+      ],
+      "standalone": {
+        "className": "FGlobalRankingModelLoader",
+        "ctor": [
+          "namespaceName",
+          "rankingName"
+        ],
+        "ezType": "Gs2::UE5::Ranking2::Model::FEzGlobalRankingModel"
+      }
+    },
+    "GlobalRankingModel.rankingRewards": {
+      "arrays": [
+        {
+          "className": "FGlobalRankingModelRankingRewardArrayLoader",
+          "ctor": [
+            "namespaceName",
+            "rankingName"
+          ],
+          "ezType": "Gs2::UE5::Ranking2::Model::FEzRankingReward"
+        }
+      ],
+      "element": "RankingReward",
+      "parent": "GlobalRankingModel",
+      "standalone": {
+        "className": "FGlobalRankingModelRankingRewardLoader",
+        "ctor": [
+          "namespaceName",
+          "rankingName",
+          "rankingRewardThresholdRank"
+        ],
+        "elementKey": {
+          "kind": "member",
+          "name": "rankingRewardThresholdRank"
+        },
+        "ezType": "Gs2::UE5::Ranking2::Model::FEzRankingReward"
+      }
+    },
+    "GlobalRankingModel.rankingRewards.acquireActions": {
+      "arrays": [
+        {
+          "className": "FGlobalRankingModelRankingRewardAcquireActionArrayLoader",
+          "ctor": [
+            "namespaceName",
+            "rankingName",
+            "rankingRewardThresholdRank"
+          ],
+          "ezType": "Gs2::UE5::Ranking2::Model::FEzAcquireAction"
+        }
+      ],
+      "element": "AcquireAction",
+      "parent": "GlobalRankingModel.rankingRewards",
+      "standalone": {
+        "className": "FGlobalRankingModelRankingRewardAcquireActionLoader",
+        "ctor": [
+          "namespaceName",
+          "rankingName",
+          "rankingRewardThresholdRank",
+          "acquireActionIndex"
+        ],
+        "elementKey": {
+          "kind": "index",
+          "name": "acquireActionIndex"
+        },
+        "ezType": "Gs2::UE5::Ranking2::Model::FEzAcquireAction"
+      }
+    },
+    "GlobalRankingReceivedReward": {
+      "arrays": [
+        {
+          "className": "FGlobalRankingReceivedRewardArrayLoader",
+          "ctor": [
+            "namespaceName",
+            "rankingName",
+            "season"
+          ],
+          "ezType": "Gs2::UE5::Ranking2::Model::FEzGlobalRankingReceivedReward",
+          "iterator": "GlobalRankingReceivedRewards",
+          "limit": true
+        }
+      ],
+      "standalone": {
+        "className": "FGlobalRankingReceivedRewardLoader",
+        "ctor": [
+          "namespaceName",
+          "rankingName",
+          "season"
+        ],
+        "ezType": "Gs2::UE5::Ranking2::Model::FEzGlobalRankingReceivedReward"
+      }
+    },
+    "GlobalRankingScore": {
+      "arrays": [
+        {
+          "className": "FGlobalRankingScoreArrayLoader",
+          "ctor": [
+            "namespaceName",
+            "rankingName",
+            "season"
+          ],
+          "ezType": "Gs2::UE5::Ranking2::Model::FEzGlobalRankingScore",
+          "iterator": "GlobalRankingScores",
+          "limit": true
+        }
+      ],
+      "standalone": {
+        "className": "FGlobalRankingScoreLoader",
+        "ctor": [
+          "namespaceName",
+          "rankingName",
+          "season"
+        ],
+        "ezType": "Gs2::UE5::Ranking2::Model::FEzGlobalRankingScore"
+      }
+    },
+    "SubscribeRankingData": {
+      "arrays": [
+        {
+          "className": "FSubscribeRankingDataArrayLoader",
+          "ctor": [
+            "namespaceName",
+            "rankingName",
+            "season"
+          ],
+          "ezType": "Gs2::UE5::Ranking2::Model::FEzSubscribeRankingData",
+          "iterator": "SubscribeRankings",
+          "limit": true
+        }
+      ],
+      "standalone": {
+        "className": "FSubscribeRankingDataLoader",
+        "ctor": [
+          "namespaceName",
+          "rankingName",
+          "scorerUserId",
+          "season"
+        ],
+        "ezType": "Gs2::UE5::Ranking2::Model::FEzSubscribeRankingData"
+      }
+    },
+    "SubscribeRankingModel": {
+      "arrays": [
+        {
+          "className": "FSubscribeRankingModelArrayLoader",
+          "ctor": [
+            "namespaceName"
+          ],
+          "ezType": "Gs2::UE5::Ranking2::Model::FEzSubscribeRankingModel",
+          "iterator": "SubscribeRankingModels",
+          "limit": true
+        }
+      ],
+      "standalone": {
+        "className": "FSubscribeRankingModelLoader",
+        "ctor": [
+          "namespaceName",
+          "rankingName"
+        ],
+        "ezType": "Gs2::UE5::Ranking2::Model::FEzSubscribeRankingModel"
+      }
+    },
+    "SubscribeRankingScore": {
+      "arrays": [
+        {
+          "className": "FSubscribeRankingScoreArrayLoader",
+          "ctor": [
+            "namespaceName",
+            "rankingName",
+            "season"
+          ],
+          "ezType": "Gs2::UE5::Ranking2::Model::FEzSubscribeRankingScore",
+          "iterator": "SubscribeRankingScores",
+          "limit": true
+        }
+      ],
+      "standalone": {
+        "className": "FSubscribeRankingScoreLoader",
+        "ctor": [
+          "namespaceName",
+          "rankingName",
+          "season"
+        ],
+        "ezType": "Gs2::UE5::Ranking2::Model::FEzSubscribeRankingScore"
+      }
+    },
+    "SubscribeUser": {
+      "arrays": [
+        {
+          "className": "FSubscribeUserArrayLoader",
+          "ctor": [
+            "namespaceName",
+            "rankingName"
+          ],
+          "ezType": "Gs2::UE5::Ranking2::Model::FEzSubscribeUser",
+          "iterator": "Subscribes",
+          "limit": true
+        }
+      ],
+      "standalone": {
+        "className": "FSubscribeUserLoader",
+        "ctor": [
+          "namespaceName",
+          "rankingName",
+          "targetUserId"
+        ],
+        "ezType": "Gs2::UE5::Ranking2::Model::FEzSubscribeUser"
+      }
+    }
+  },
+  "service": "ranking2",
+  "unhostedActions": [
+    "PutClusterRanking",
+    "PutGlobalRanking",
+    "PutSubscribeRanking"
+  ]
+}

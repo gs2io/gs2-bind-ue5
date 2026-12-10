@@ -1,0 +1,38 @@
+{
+  "actions": {
+    "Gs2SerialKey:Use": {
+      "domainModel": "SerialKey",
+      "ezName": "UseSerialCode",
+      "loader": "SerialKey",
+      "params": [
+        "code",
+        "duplicationAvoider"
+      ],
+      "stampSheet": false
+    }
+  },
+  "loaders": {
+    "CampaignModel": {
+      "standalone": {
+        "className": "FCampaignModelLoader",
+        "ctor": [
+          "namespaceName",
+          "campaignModelName"
+        ],
+        "ezType": "Gs2::UE5::SerialKey::Model::FEzCampaignModel"
+      }
+    },
+    "SerialKey": {
+      "standalone": {
+        "className": "FSerialKeyLoader",
+        "ctor": [
+          "namespaceName",
+          "serialKeyCode"
+        ],
+        "ezType": "Gs2::UE5::SerialKey::Model::FEzSerialKey"
+      }
+    }
+  },
+  "service": "serialKey",
+  "unhostedActions": []
+}

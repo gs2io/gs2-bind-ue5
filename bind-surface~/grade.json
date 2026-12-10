@@ -1,0 +1,115 @@
+{
+  "actions": {
+    "Gs2Grade:ApplyRankCap": {
+      "domainModel": "Status",
+      "ezName": "ApplyRankCap",
+      "loader": "Status",
+      "params": [
+        "duplicationAvoider"
+      ],
+      "stampSheet": false
+    }
+  },
+  "loaders": {
+    "GradeModel": {
+      "arrays": [
+        {
+          "className": "FGradeModelArrayLoader",
+          "ctor": [
+            "namespaceName"
+          ],
+          "ezType": "Gs2::UE5::Grade::Model::FEzGradeModel",
+          "iterator": "GradeModels",
+          "limit": true
+        }
+      ],
+      "standalone": {
+        "className": "FGradeModelLoader",
+        "ctor": [
+          "namespaceName",
+          "gradeName"
+        ],
+        "ezType": "Gs2::UE5::Grade::Model::FEzGradeModel"
+      }
+    },
+    "GradeModel.acquireActionRates": {
+      "arrays": [
+        {
+          "className": "FGradeModelAcquireActionRateArrayLoader",
+          "ctor": [
+            "namespaceName",
+            "gradeName"
+          ],
+          "ezType": "Gs2::UE5::Grade::Model::FEzAcquireActionRate"
+        }
+      ],
+      "element": "AcquireActionRate",
+      "parent": "GradeModel",
+      "standalone": {
+        "className": "FGradeModelAcquireActionRateLoader",
+        "ctor": [
+          "namespaceName",
+          "gradeName",
+          "acquireActionRateIndex"
+        ],
+        "elementKey": {
+          "kind": "index",
+          "name": "acquireActionRateIndex"
+        },
+        "ezType": "Gs2::UE5::Grade::Model::FEzAcquireActionRate"
+      }
+    },
+    "GradeModel.gradeEntries": {
+      "arrays": [
+        {
+          "className": "FGradeModelGradeEntryModelArrayLoader",
+          "ctor": [
+            "namespaceName",
+            "gradeName"
+          ],
+          "ezType": "Gs2::UE5::Grade::Model::FEzGradeEntryModel"
+        }
+      ],
+      "element": "GradeEntryModel",
+      "parent": "GradeModel",
+      "standalone": {
+        "className": "FGradeModelGradeEntryModelLoader",
+        "ctor": [
+          "namespaceName",
+          "gradeName",
+          "gradeEntryModelIndex"
+        ],
+        "elementKey": {
+          "kind": "index",
+          "name": "gradeEntryModelIndex"
+        },
+        "ezType": "Gs2::UE5::Grade::Model::FEzGradeEntryModel"
+      }
+    },
+    "Status": {
+      "arrays": [
+        {
+          "className": "FStatusArrayLoader",
+          "ctor": [
+            "namespaceName",
+            "gradeName"
+          ],
+          "ezType": "Gs2::UE5::Grade::Model::FEzStatus",
+          "iterator": "Statuses",
+          "limit": true
+        }
+      ],
+      "standalone": {
+        "className": "FStatusLoader",
+        "ctor": [
+          "namespaceName",
+          "gradeName",
+          "propertyId"
+        ],
+        "ezType": "Gs2::UE5::Grade::Model::FEzStatus"
+      }
+    }
+  },
+  "service": "grade",
+  "unhostedActions": []
+}

@@ -1,0 +1,49 @@
+{
+  "actions": {},
+  "loaders": {
+    "Event": {
+      "arrays": [
+        {
+          "className": "FEventArrayLoader",
+          "ctor": [
+            "namespaceName"
+          ],
+          "ezType": "Gs2::UE5::Schedule::Model::FEzEvent",
+          "iterator": "Events",
+          "limit": true
+        }
+      ],
+      "standalone": {
+        "className": "FEventLoader",
+        "ctor": [
+          "namespaceName",
+          "eventName"
+        ],
+        "ezType": "Gs2::UE5::Schedule::Model::FEzEvent"
+      }
+    },
+    "Trigger": {
+      "arrays": [
+        {
+          "className": "FTriggerArrayLoader",
+          "ctor": [
+            "namespaceName"
+          ],
+          "ezType": "Gs2::UE5::Schedule::Model::FEzTrigger",
+          "iterator": "Triggers",
+          "limit": true
+        }
+      ],
+      "standalone": {
+        "className": "FTriggerLoader",
+        "ctor": [
+          "namespaceName",
+          "triggerName"
+        ],
+        "ezType": "Gs2::UE5::Schedule::Model::FEzTrigger"
+      }
+    }
+  },
+  "service": "schedule",
+  "unhostedActions": []
+}

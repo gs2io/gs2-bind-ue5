@@ -1,0 +1,186 @@
+{
+  "actions": {
+    "Gs2Distributor:BatchExecuteApi": {
+      "domainModel": "Namespace",
+      "ezName": "BatchExecuteApi",
+      "loader": null,
+      "stampSheet": false
+    },
+    "Gs2Distributor:FreezeMasterData": {
+      "domainModel": "Distribute",
+      "ezName": "FreezeMasterData",
+      "loader": null,
+      "stampSheet": false
+    },
+    "Gs2Distributor:FreezeMasterDataBySignedTimestamp": {
+      "domainModel": "Distribute",
+      "ezName": "FreezeMasterDataBySignedTimestamp",
+      "loader": null,
+      "stampSheet": false
+    },
+    "Gs2Distributor:SetTransactionDefaultConfig": {
+      "domainModel": "Namespace",
+      "ezName": "SetDefaultConfig",
+      "loader": null,
+      "stampSheet": false
+    }
+  },
+  "loaders": {
+    "DistributorModel": {
+      "arrays": [
+        {
+          "className": "FDistributorModelArrayLoader",
+          "ctor": [
+            "namespaceName"
+          ],
+          "ezType": "Gs2::UE5::Distributor::Model::FEzDistributorModel",
+          "iterator": "DistributorModels",
+          "limit": true
+        }
+      ],
+      "standalone": {
+        "className": "FDistributorModelLoader",
+        "ctor": [
+          "namespaceName",
+          "distributorName"
+        ],
+        "ezType": "Gs2::UE5::Distributor::Model::FEzDistributorModel"
+      }
+    },
+    "StampSheetResult": {
+      "standalone": {
+        "className": "FStampSheetResultLoader",
+        "ctor": [
+          "namespaceName",
+          "transactionId"
+        ],
+        "ezType": "Gs2::UE5::Distributor::Model::FEzStampSheetResult"
+      }
+    },
+    "StampSheetResult.taskRequests": {
+      "arrays": [
+        {
+          "className": "FStampSheetResultConsumeActionArrayLoader",
+          "ctor": [
+            "namespaceName",
+            "transactionId"
+          ],
+          "ezType": "Gs2::UE5::Distributor::Model::FEzConsumeAction"
+        }
+      ],
+      "element": "ConsumeAction",
+      "parent": "StampSheetResult",
+      "standalone": {
+        "className": "FStampSheetResultConsumeActionLoader",
+        "ctor": [
+          "namespaceName",
+          "transactionId",
+          "consumeActionIndex"
+        ],
+        "elementKey": {
+          "kind": "index",
+          "name": "consumeActionIndex"
+        },
+        "ezType": "Gs2::UE5::Distributor::Model::FEzConsumeAction"
+      }
+    },
+    "TransactionResult": {
+      "standalone": {
+        "className": "FTransactionResultLoader",
+        "ctor": [
+          "namespaceName",
+          "transactionId"
+        ],
+        "ezType": "Gs2::UE5::Distributor::Model::FEzTransactionResult"
+      }
+    },
+    "TransactionResult.acquireResults": {
+      "arrays": [
+        {
+          "className": "FTransactionResultAcquireActionResultArrayLoader",
+          "ctor": [
+            "namespaceName",
+            "transactionId"
+          ],
+          "ezType": "Gs2::UE5::Distributor::Model::FEzAcquireActionResult"
+        }
+      ],
+      "element": "AcquireActionResult",
+      "parent": "TransactionResult",
+      "standalone": {
+        "className": "FTransactionResultAcquireActionResultLoader",
+        "ctor": [
+          "namespaceName",
+          "transactionId",
+          "acquireActionResultIndex"
+        ],
+        "elementKey": {
+          "kind": "index",
+          "name": "acquireActionResultIndex"
+        },
+        "ezType": "Gs2::UE5::Distributor::Model::FEzAcquireActionResult"
+      }
+    },
+    "TransactionResult.consumeResults": {
+      "arrays": [
+        {
+          "className": "FTransactionResultConsumeActionResultArrayLoader",
+          "ctor": [
+            "namespaceName",
+            "transactionId"
+          ],
+          "ezType": "Gs2::UE5::Distributor::Model::FEzConsumeActionResult"
+        }
+      ],
+      "element": "ConsumeActionResult",
+      "parent": "TransactionResult",
+      "standalone": {
+        "className": "FTransactionResultConsumeActionResultLoader",
+        "ctor": [
+          "namespaceName",
+          "transactionId",
+          "consumeActionResultIndex"
+        ],
+        "elementKey": {
+          "kind": "index",
+          "name": "consumeActionResultIndex"
+        },
+        "ezType": "Gs2::UE5::Distributor::Model::FEzConsumeActionResult"
+      }
+    },
+    "TransactionResult.verifyResults": {
+      "arrays": [
+        {
+          "className": "FTransactionResultVerifyActionResultArrayLoader",
+          "ctor": [
+            "namespaceName",
+            "transactionId"
+          ],
+          "ezType": "Gs2::UE5::Distributor::Model::FEzVerifyActionResult"
+        }
+      ],
+      "element": "VerifyActionResult",
+      "parent": "TransactionResult",
+      "standalone": {
+        "className": "FTransactionResultVerifyActionResultLoader",
+        "ctor": [
+          "namespaceName",
+          "transactionId",
+          "verifyActionResultIndex"
+        ],
+        "elementKey": {
+          "kind": "index",
+          "name": "verifyActionResultIndex"
+        },
+        "ezType": "Gs2::UE5::Distributor::Model::FEzVerifyActionResult"
+      }
+    }
+  },
+  "service": "distributor",
+  "unhostedActions": [
+    "BatchExecuteApi",
+    "FreezeMasterData",
+    "FreezeMasterDataBySignedTimestamp",
+    "SetDefaultConfig"
+  ]
+}

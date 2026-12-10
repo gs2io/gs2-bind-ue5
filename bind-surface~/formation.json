@@ -1,0 +1,327 @@
+{
+  "actions": {
+    "Gs2Formation:DeleteForm": {
+      "domainModel": "Form",
+      "ezName": "DeleteForm",
+      "loader": "Form",
+      "params": [
+        "duplicationAvoider"
+      ],
+      "stampSheet": false
+    },
+    "Gs2Formation:DeletePropertyForm": {
+      "domainModel": "PropertyForm",
+      "ezName": "DeletePropertyForm",
+      "loader": "PropertyForm",
+      "params": [
+        "duplicationAvoider"
+      ],
+      "stampSheet": false
+    },
+    "Gs2Formation:SetFormWithSignature": {
+      "domainModel": "Form",
+      "ezName": "SetForm",
+      "loader": "Form",
+      "params": [
+        "slots",
+        "keyId",
+        "duplicationAvoider"
+      ],
+      "stampSheet": false
+    },
+    "Gs2Formation:SetFormWithVerify": {
+      "domainModel": "Form",
+      "ezName": "SetFormWithVerify",
+      "loader": "Form",
+      "params": [
+        "slots",
+        "duplicationAvoider"
+      ],
+      "stampSheet": false,
+      "studioModel": "Form"
+    },
+    "Gs2Formation:SetPropertyFormWithSignature": {
+      "domainModel": "PropertyForm",
+      "ezName": "SetPropertyForm",
+      "loader": "PropertyForm",
+      "params": [
+        "slots",
+        "keyId",
+        "duplicationAvoider"
+      ],
+      "stampSheet": false
+    },
+    "Gs2Formation:SetPropertyFormWithVerify": {
+      "domainModel": "PropertyForm",
+      "ezName": "SetPropertyFormWithVerify",
+      "loader": "PropertyForm",
+      "params": [
+        "slots",
+        "duplicationAvoider"
+      ],
+      "stampSheet": false
+    }
+  },
+  "loaders": {
+    "Form": {
+      "arrays": [
+        {
+          "className": "FFormArrayLoader",
+          "ctor": [
+            "namespaceName",
+            "moldModelName"
+          ],
+          "ezType": "Gs2::UE5::Formation::Model::FEzForm",
+          "iterator": "Forms",
+          "limit": true
+        }
+      ],
+      "standalone": {
+        "className": "FFormLoader",
+        "ctor": [
+          "namespaceName",
+          "moldModelName",
+          "index"
+        ],
+        "ezType": "Gs2::UE5::Formation::Model::FEzForm"
+      }
+    },
+    "Form.slots": {
+      "arrays": [
+        {
+          "className": "FFormSlotArrayLoader",
+          "ctor": [
+            "namespaceName",
+            "moldModelName",
+            "index"
+          ],
+          "ezType": "Gs2::UE5::Formation::Model::FEzSlot"
+        }
+      ],
+      "element": "Slot",
+      "parent": "Form",
+      "standalone": {
+        "className": "FFormSlotLoader",
+        "ctor": [
+          "namespaceName",
+          "moldModelName",
+          "index",
+          "slotName"
+        ],
+        "elementKey": {
+          "kind": "member",
+          "name": "slotName"
+        },
+        "ezType": "Gs2::UE5::Formation::Model::FEzSlot"
+      }
+    },
+    "FormModel": {
+      "standalone": {
+        "className": "FFormModelLoader",
+        "ctor": [
+          "namespaceName",
+          "moldModelName"
+        ],
+        "ezType": "Gs2::UE5::Formation::Model::FEzFormModel"
+      }
+    },
+    "FormModel.slots": {
+      "arrays": [
+        {
+          "className": "FFormModelSlotModelArrayLoader",
+          "ctor": [
+            "namespaceName",
+            "moldModelName"
+          ],
+          "ezType": "Gs2::UE5::Formation::Model::FEzSlotModel"
+        }
+      ],
+      "element": "SlotModel",
+      "parent": "FormModel",
+      "standalone": {
+        "className": "FFormModelSlotModelLoader",
+        "ctor": [
+          "namespaceName",
+          "moldModelName",
+          "slotModelName"
+        ],
+        "elementKey": {
+          "kind": "member",
+          "name": "slotModelName"
+        },
+        "ezType": "Gs2::UE5::Formation::Model::FEzSlotModel"
+      }
+    },
+    "Mold": {
+      "arrays": [
+        {
+          "className": "FMoldArrayLoader",
+          "ctor": [
+            "namespaceName"
+          ],
+          "ezType": "Gs2::UE5::Formation::Model::FEzMold",
+          "iterator": "Molds",
+          "limit": true
+        }
+      ],
+      "standalone": {
+        "className": "FMoldLoader",
+        "ctor": [
+          "namespaceName",
+          "moldModelName"
+        ],
+        "ezType": "Gs2::UE5::Formation::Model::FEzMold"
+      }
+    },
+    "MoldModel": {
+      "arrays": [
+        {
+          "className": "FMoldModelArrayLoader",
+          "ctor": [
+            "namespaceName"
+          ],
+          "ezType": "Gs2::UE5::Formation::Model::FEzMoldModel",
+          "iterator": "MoldModels",
+          "limit": true
+        }
+      ],
+      "standalone": {
+        "className": "FMoldModelLoader",
+        "ctor": [
+          "namespaceName",
+          "moldModelName"
+        ],
+        "ezType": "Gs2::UE5::Formation::Model::FEzMoldModel"
+      }
+    },
+    "MoldModel.formModel.slots": {
+      "arrays": [
+        {
+          "className": "FMoldModelFormModelSlotModelArrayLoader",
+          "ctor": [
+            "namespaceName",
+            "moldModelName"
+          ],
+          "ezType": "Gs2::UE5::Formation::Model::FEzSlotModel"
+        }
+      ],
+      "element": "SlotModel",
+      "parent": "MoldModel.formModel",
+      "standalone": {
+        "className": "FMoldModelFormModelSlotModelLoader",
+        "ctor": [
+          "namespaceName",
+          "moldModelName",
+          "slotModelName"
+        ],
+        "elementKey": {
+          "kind": "member",
+          "name": "slotModelName"
+        },
+        "ezType": "Gs2::UE5::Formation::Model::FEzSlotModel"
+      }
+    },
+    "PropertyForm": {
+      "arrays": [
+        {
+          "className": "FPropertyFormArrayLoader",
+          "ctor": [
+            "namespaceName",
+            "propertyFormModelName"
+          ],
+          "ezType": "Gs2::UE5::Formation::Model::FEzPropertyForm",
+          "iterator": "PropertyForms",
+          "limit": true
+        }
+      ],
+      "standalone": {
+        "className": "FPropertyFormLoader",
+        "ctor": [
+          "namespaceName",
+          "propertyFormModelName",
+          "propertyId"
+        ],
+        "ezType": "Gs2::UE5::Formation::Model::FEzPropertyForm"
+      }
+    },
+    "PropertyForm.slots": {
+      "arrays": [
+        {
+          "className": "FPropertyFormSlotArrayLoader",
+          "ctor": [
+            "namespaceName",
+            "propertyFormModelName",
+            "propertyId"
+          ],
+          "ezType": "Gs2::UE5::Formation::Model::FEzSlot"
+        }
+      ],
+      "element": "Slot",
+      "parent": "PropertyForm",
+      "standalone": {
+        "className": "FPropertyFormSlotLoader",
+        "ctor": [
+          "namespaceName",
+          "propertyFormModelName",
+          "propertyId",
+          "slotName"
+        ],
+        "elementKey": {
+          "kind": "member",
+          "name": "slotName"
+        },
+        "ezType": "Gs2::UE5::Formation::Model::FEzSlot"
+      }
+    },
+    "PropertyFormModel": {
+      "arrays": [
+        {
+          "className": "FPropertyFormModelArrayLoader",
+          "ctor": [
+            "namespaceName"
+          ],
+          "ezType": "Gs2::UE5::Formation::Model::FEzPropertyFormModel",
+          "iterator": "PropertyFormModels",
+          "limit": true
+        }
+      ],
+      "standalone": {
+        "className": "FPropertyFormModelLoader",
+        "ctor": [
+          "namespaceName",
+          "propertyFormModelName"
+        ],
+        "ezType": "Gs2::UE5::Formation::Model::FEzPropertyFormModel"
+      }
+    },
+    "PropertyFormModel.slots": {
+      "arrays": [
+        {
+          "className": "FPropertyFormModelSlotModelArrayLoader",
+          "ctor": [
+            "namespaceName",
+            "propertyFormModelName"
+          ],
+          "ezType": "Gs2::UE5::Formation::Model::FEzSlotModel"
+        }
+      ],
+      "element": "SlotModel",
+      "parent": "PropertyFormModel",
+      "standalone": {
+        "className": "FPropertyFormModelSlotModelLoader",
+        "ctor": [
+          "namespaceName",
+          "propertyFormModelName",
+          "slotModelName"
+        ],
+        "elementKey": {
+          "kind": "member",
+          "name": "slotModelName"
+        },
+        "ezType": "Gs2::UE5::Formation::Model::FEzSlotModel"
+      }
+    }
+  },
+  "service": "formation",
+  "unhostedActions": []
+}

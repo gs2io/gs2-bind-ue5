@@ -1,0 +1,266 @@
+{
+  "actions": {
+    "Gs2Exchange:Acquire": {
+      "domainModel": "Await",
+      "ezName": "Acquire",
+      "loader": "RateModel",
+      "params": [
+        "awaitName",
+        "duplicationAvoider"
+      ],
+      "stampSheet": true,
+      "studioModel": "RateModel"
+    },
+    "Gs2Exchange:CancelAwait": {
+      "domainModel": "Await",
+      "ezName": "CancelAwait",
+      "loader": "RateModel",
+      "params": [
+        "awaitName",
+        "config",
+        "duplicationAvoider"
+      ],
+      "stampSheet": true,
+      "studioModel": "RateModel"
+    },
+    "Gs2Exchange:DeleteAwait": {
+      "domainModel": "Await",
+      "ezName": "DeleteAwait",
+      "loader": "Await",
+      "params": [
+        "duplicationAvoider"
+      ],
+      "stampSheet": false
+    },
+    "Gs2Exchange:Exchange": {
+      "domainModel": "Exchange",
+      "ezName": "Exchange",
+      "fakeReceiptVariant": {
+        "methodName": "ExchangeWithFakeReceipt"
+      },
+      "loader": "RateModel",
+      "params": [
+        "count",
+        "config",
+        "duplicationAvoider"
+      ],
+      "stampSheet": true,
+      "studioModel": "RateModel"
+    },
+    "Gs2Exchange:IncrementalExchange": {
+      "domainModel": "Exchange",
+      "ezName": "IncrementalExchange",
+      "loader": "IncrementalRateModel",
+      "params": [
+        "count",
+        "config",
+        "duplicationAvoider"
+      ],
+      "stampSheet": true,
+      "studioModel": "IncrementalRateModel"
+    }
+  },
+  "loaders": {
+    "Await": {
+      "arrays": [
+        {
+          "className": "FAwaitArrayLoader",
+          "ctor": [
+            "namespaceName",
+            "rateName"
+          ],
+          "ezType": "Gs2::UE5::Exchange::Model::FEzAwait",
+          "iterator": "Awaits",
+          "limit": true
+        }
+      ],
+      "standalone": {
+        "className": "FAwaitLoader",
+        "ctor": [
+          "namespaceName",
+          "awaitName"
+        ],
+        "ezType": "Gs2::UE5::Exchange::Model::FEzAwait"
+      }
+    },
+    "Await.config": {
+      "arrays": [
+        {
+          "className": "FAwaitConfigArrayLoader",
+          "ctor": [
+            "namespaceName",
+            "awaitName"
+          ],
+          "ezType": "Gs2::UE5::Exchange::Model::FEzConfig"
+        }
+      ],
+      "element": "Config",
+      "parent": "Await",
+      "standalone": {
+        "className": "FAwaitConfigLoader",
+        "ctor": [
+          "namespaceName",
+          "awaitName",
+          "configKey"
+        ],
+        "elementKey": {
+          "kind": "member",
+          "name": "configKey"
+        },
+        "ezType": "Gs2::UE5::Exchange::Model::FEzConfig"
+      }
+    },
+    "IncrementalRateModel": {
+      "arrays": [
+        {
+          "className": "FIncrementalRateModelArrayLoader",
+          "ctor": [
+            "namespaceName"
+          ],
+          "ezType": "Gs2::UE5::Exchange::Model::FEzIncrementalRateModel",
+          "iterator": "IncrementalRateModels",
+          "limit": true
+        }
+      ],
+      "standalone": {
+        "className": "FIncrementalRateModelLoader",
+        "ctor": [
+          "namespaceName",
+          "rateName"
+        ],
+        "ezType": "Gs2::UE5::Exchange::Model::FEzIncrementalRateModel"
+      }
+    },
+    "IncrementalRateModel.acquireActions": {
+      "arrays": [
+        {
+          "className": "FIncrementalRateModelAcquireActionArrayLoader",
+          "ctor": [
+            "namespaceName",
+            "rateName"
+          ],
+          "ezType": "Gs2::UE5::Exchange::Model::FEzAcquireAction"
+        }
+      ],
+      "element": "AcquireAction",
+      "parent": "IncrementalRateModel",
+      "standalone": {
+        "className": "FIncrementalRateModelAcquireActionLoader",
+        "ctor": [
+          "namespaceName",
+          "rateName",
+          "acquireActionIndex"
+        ],
+        "elementKey": {
+          "kind": "index",
+          "name": "acquireActionIndex"
+        },
+        "ezType": "Gs2::UE5::Exchange::Model::FEzAcquireAction"
+      }
+    },
+    "RateModel": {
+      "arrays": [
+        {
+          "className": "FRateModelArrayLoader",
+          "ctor": [
+            "namespaceName"
+          ],
+          "ezType": "Gs2::UE5::Exchange::Model::FEzRateModel",
+          "iterator": "RateModels",
+          "limit": true
+        }
+      ],
+      "standalone": {
+        "className": "FRateModelLoader",
+        "ctor": [
+          "namespaceName",
+          "rateName"
+        ],
+        "ezType": "Gs2::UE5::Exchange::Model::FEzRateModel"
+      }
+    },
+    "RateModel.acquireActions": {
+      "arrays": [
+        {
+          "className": "FRateModelAcquireActionArrayLoader",
+          "ctor": [
+            "namespaceName",
+            "rateName"
+          ],
+          "ezType": "Gs2::UE5::Exchange::Model::FEzAcquireAction"
+        }
+      ],
+      "element": "AcquireAction",
+      "parent": "RateModel",
+      "standalone": {
+        "className": "FRateModelAcquireActionLoader",
+        "ctor": [
+          "namespaceName",
+          "rateName",
+          "acquireActionIndex"
+        ],
+        "elementKey": {
+          "kind": "index",
+          "name": "acquireActionIndex"
+        },
+        "ezType": "Gs2::UE5::Exchange::Model::FEzAcquireAction"
+      }
+    },
+    "RateModel.consumeActions": {
+      "arrays": [
+        {
+          "className": "FRateModelConsumeActionArrayLoader",
+          "ctor": [
+            "namespaceName",
+            "rateName"
+          ],
+          "ezType": "Gs2::UE5::Exchange::Model::FEzConsumeAction"
+        }
+      ],
+      "element": "ConsumeAction",
+      "parent": "RateModel",
+      "standalone": {
+        "className": "FRateModelConsumeActionLoader",
+        "ctor": [
+          "namespaceName",
+          "rateName",
+          "consumeActionIndex"
+        ],
+        "elementKey": {
+          "kind": "index",
+          "name": "consumeActionIndex"
+        },
+        "ezType": "Gs2::UE5::Exchange::Model::FEzConsumeAction"
+      }
+    },
+    "RateModel.verifyActions": {
+      "arrays": [
+        {
+          "className": "FRateModelVerifyActionArrayLoader",
+          "ctor": [
+            "namespaceName",
+            "rateName"
+          ],
+          "ezType": "Gs2::UE5::Exchange::Model::FEzVerifyAction"
+        }
+      ],
+      "element": "VerifyAction",
+      "parent": "RateModel",
+      "standalone": {
+        "className": "FRateModelVerifyActionLoader",
+        "ctor": [
+          "namespaceName",
+          "rateName",
+          "verifyActionIndex"
+        ],
+        "elementKey": {
+          "kind": "index",
+          "name": "verifyActionIndex"
+        },
+        "ezType": "Gs2::UE5::Exchange::Model::FEzVerifyAction"
+      }
+    }
+  },
+  "service": "exchange",
+  "unhostedActions": []
+}

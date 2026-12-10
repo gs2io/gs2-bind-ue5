@@ -1,0 +1,63 @@
+{
+  "actions": {
+    "Gs2Limit:CountUp": {
+      "domainModel": "Counter",
+      "ezName": "CountUp",
+      "loader": "Counter",
+      "params": [
+        "countUpValue",
+        "maxValue",
+        "duplicationAvoider"
+      ],
+      "stampSheet": false
+    }
+  },
+  "loaders": {
+    "Counter": {
+      "arrays": [
+        {
+          "className": "FCounterArrayLoader",
+          "ctor": [
+            "namespaceName",
+            "limitName"
+          ],
+          "ezType": "Gs2::UE5::Limit::Model::FEzCounter",
+          "iterator": "Counters",
+          "limit": true
+        }
+      ],
+      "standalone": {
+        "className": "FCounterLoader",
+        "ctor": [
+          "namespaceName",
+          "limitName",
+          "counterName"
+        ],
+        "ezType": "Gs2::UE5::Limit::Model::FEzCounter"
+      }
+    },
+    "LimitModel": {
+      "arrays": [
+        {
+          "className": "FLimitModelArrayLoader",
+          "ctor": [
+            "namespaceName"
+          ],
+          "ezType": "Gs2::UE5::Limit::Model::FEzLimitModel",
+          "iterator": "LimitModels",
+          "limit": true
+        }
+      ],
+      "standalone": {
+        "className": "FLimitModelLoader",
+        "ctor": [
+          "namespaceName",
+          "limitName"
+        ],
+        "ezType": "Gs2::UE5::Limit::Model::FEzLimitModel"
+      }
+    }
+  },
+  "service": "limit",
+  "unhostedActions": []
+}

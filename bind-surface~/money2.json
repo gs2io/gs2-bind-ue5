@@ -1,0 +1,124 @@
+{
+  "actions": {
+    "Gs2Money2:AllocateSubscriptionStatus": {
+      "domainModel": "User",
+      "ezName": "AllocateSubscriptionStatus",
+      "loader": null,
+      "stampSheet": false
+    },
+    "Gs2Money2:TakeoverSubscriptionStatus": {
+      "domainModel": "User",
+      "ezName": "TakeOverSubscriptionStatus",
+      "loader": null,
+      "stampSheet": false
+    },
+    "Gs2Money2:Withdraw": {
+      "domainModel": "Wallet",
+      "ezName": "Withdraw",
+      "loader": "Wallet",
+      "params": [
+        "withdrawCount",
+        "paidOnly",
+        "duplicationAvoider"
+      ],
+      "stampSheet": false
+    }
+  },
+  "loaders": {
+    "StoreContentModel": {
+      "arrays": [
+        {
+          "className": "FStoreContentModelArrayLoader",
+          "ctor": [
+            "namespaceName"
+          ],
+          "ezType": "Gs2::UE5::Money2::Model::FEzStoreContentModel",
+          "iterator": "StoreContentModels",
+          "limit": true
+        }
+      ],
+      "standalone": {
+        "className": "FStoreContentModelLoader",
+        "ctor": [
+          "namespaceName",
+          "contentName"
+        ],
+        "ezType": "Gs2::UE5::Money2::Model::FEzStoreContentModel"
+      }
+    },
+    "SubscriptionStatus": {
+      "arrays": [
+        {
+          "className": "FSubscriptionStatusArrayLoader",
+          "ctor": [
+            "namespaceName"
+          ],
+          "ezType": "Gs2::UE5::Money2::Model::FEzSubscriptionStatus",
+          "iterator": "SubscriptionStatuses",
+          "limit": true
+        }
+      ],
+      "standalone": {
+        "className": "FSubscriptionStatusLoader",
+        "ctor": [
+          "namespaceName",
+          "contentName"
+        ],
+        "ezType": "Gs2::UE5::Money2::Model::FEzSubscriptionStatus"
+      }
+    },
+    "SubscriptionStatus.detail": {
+      "arrays": [
+        {
+          "className": "FSubscriptionStatusSubscribeTransactionArrayLoader",
+          "ctor": [
+            "namespaceName",
+            "contentName"
+          ],
+          "ezType": "Gs2::UE5::Money2::Model::FEzSubscribeTransaction"
+        }
+      ],
+      "element": "SubscribeTransaction",
+      "parent": "SubscriptionStatus",
+      "standalone": {
+        "className": "FSubscriptionStatusSubscribeTransactionLoader",
+        "ctor": [
+          "namespaceName",
+          "contentName",
+          "subscribeTransactionIndex"
+        ],
+        "elementKey": {
+          "kind": "index",
+          "name": "subscribeTransactionIndex"
+        },
+        "ezType": "Gs2::UE5::Money2::Model::FEzSubscribeTransaction"
+      }
+    },
+    "Wallet": {
+      "arrays": [
+        {
+          "className": "FWalletArrayLoader",
+          "ctor": [
+            "namespaceName"
+          ],
+          "ezType": "Gs2::UE5::Money2::Model::FEzWallet",
+          "iterator": "Wallets",
+          "limit": true
+        }
+      ],
+      "standalone": {
+        "className": "FWalletLoader",
+        "ctor": [
+          "namespaceName",
+          "slot"
+        ],
+        "ezType": "Gs2::UE5::Money2::Model::FEzWallet"
+      }
+    }
+  },
+  "service": "money2",
+  "unhostedActions": [
+    "AllocateSubscriptionStatus",
+    "TakeOverSubscriptionStatus"
+  ]
+}

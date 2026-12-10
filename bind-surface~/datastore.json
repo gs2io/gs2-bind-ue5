@@ -1,0 +1,133 @@
+{
+  "actions": {
+    "Gs2Datastore:DeleteDataObject": {
+      "domainModel": "DataObject",
+      "ezName": "DeleteDataObject",
+      "loader": "DataObject",
+      "params": [
+        "duplicationAvoider"
+      ],
+      "stampSheet": false
+    },
+    "Gs2Datastore:DoneUpload": {
+      "domainModel": "DataObject",
+      "ezName": "DoneUpload",
+      "loader": "DataObject",
+      "params": [
+        "duplicationAvoider"
+      ],
+      "stampSheet": false
+    },
+    "Gs2Datastore:PrepareDownload": {
+      "domainModel": "User",
+      "ezName": "PrepareDownload",
+      "loader": null,
+      "stampSheet": false
+    },
+    "Gs2Datastore:PrepareDownloadByUserIdAndDataObjectName": {
+      "domainModel": "DataObject",
+      "ezName": "PrepareDownloadByUserIdAndDataObjectName",
+      "loader": "DataObject",
+      "params": [
+        "userId",
+        "duplicationAvoider"
+      ],
+      "stampSheet": false
+    },
+    "Gs2Datastore:PrepareDownloadOwnData": {
+      "domainModel": "DataObject",
+      "ezName": "PrepareDownloadOwnData",
+      "loader": "DataObject",
+      "params": [
+        "duplicationAvoider"
+      ],
+      "stampSheet": false
+    },
+    "Gs2Datastore:PrepareReUpload": {
+      "domainModel": "DataObject",
+      "ezName": "PrepareReUpload",
+      "loader": "DataObject",
+      "params": [
+        "contentType",
+        "duplicationAvoider"
+      ],
+      "stampSheet": false
+    },
+    "Gs2Datastore:PrepareUpload": {
+      "domainModel": "User",
+      "ezName": "PrepareUpload",
+      "loader": null,
+      "stampSheet": false
+    },
+    "Gs2Datastore:RestoreDataObject": {
+      "domainModel": "Namespace",
+      "ezName": "RestoreDataObject",
+      "loader": null,
+      "stampSheet": false
+    },
+    "Gs2Datastore:UpdateDataObject": {
+      "domainModel": "DataObject",
+      "ezName": "UpdateDataObject",
+      "loader": "DataObject",
+      "params": [
+        "scope",
+        "allowUserIds",
+        "duplicationAvoider"
+      ],
+      "stampSheet": false
+    }
+  },
+  "loaders": {
+    "DataObject": {
+      "arrays": [
+        {
+          "className": "FDataObjectArrayLoader",
+          "ctor": [
+            "namespaceName",
+            "status"
+          ],
+          "ezType": "Gs2::UE5::Datastore::Model::FEzDataObject",
+          "iterator": "DataObjects",
+          "limit": true
+        }
+      ],
+      "standalone": {
+        "className": "FDataObjectLoader",
+        "ctor": [
+          "namespaceName",
+          "dataObjectName"
+        ],
+        "ezType": "Gs2::UE5::Datastore::Model::FEzDataObject"
+      }
+    },
+    "DataObjectHistory": {
+      "arrays": [
+        {
+          "className": "FDataObjectHistoryArrayLoader",
+          "ctor": [
+            "namespaceName",
+            "dataObjectName"
+          ],
+          "ezType": "Gs2::UE5::Datastore::Model::FEzDataObjectHistory",
+          "iterator": "DataObjectHistories",
+          "limit": true
+        }
+      ],
+      "standalone": {
+        "className": "FDataObjectHistoryLoader",
+        "ctor": [
+          "namespaceName",
+          "dataObjectName",
+          "generation"
+        ],
+        "ezType": "Gs2::UE5::Datastore::Model::FEzDataObjectHistory"
+      }
+    }
+  },
+  "service": "datastore",
+  "unhostedActions": [
+    "PrepareDownload",
+    "PrepareUpload",
+    "RestoreDataObject"
+  ]
+}

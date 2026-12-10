@@ -1,0 +1,87 @@
+{
+  "actions": {
+    "Gs2Version:Accept": {
+      "domainModel": "AcceptVersion",
+      "ezName": "Accept",
+      "loader": "AcceptVersion",
+      "params": [
+        "version",
+        "duplicationAvoider"
+      ],
+      "stampSheet": false
+    },
+    "Gs2Version:CheckVersion": {
+      "domainModel": "Checker",
+      "ezName": "CheckVersion",
+      "loader": null,
+      "stampSheet": false
+    },
+    "Gs2Version:DeleteAcceptVersion": {
+      "domainModel": "AcceptVersion",
+      "ezName": "Delete",
+      "loader": "AcceptVersion",
+      "params": [
+        "duplicationAvoider"
+      ],
+      "stampSheet": false
+    },
+    "Gs2Version:Reject": {
+      "domainModel": "AcceptVersion",
+      "ezName": "Reject",
+      "loader": "AcceptVersion",
+      "params": [
+        "version",
+        "duplicationAvoider"
+      ],
+      "stampSheet": false
+    }
+  },
+  "loaders": {
+    "AcceptVersion": {
+      "arrays": [
+        {
+          "className": "FAcceptVersionArrayLoader",
+          "ctor": [
+            "namespaceName"
+          ],
+          "ezType": "Gs2::UE5::Version::Model::FEzAcceptVersion",
+          "iterator": "AcceptVersions",
+          "limit": true
+        }
+      ],
+      "standalone": {
+        "className": "FAcceptVersionLoader",
+        "ctor": [
+          "namespaceName",
+          "versionName"
+        ],
+        "ezType": "Gs2::UE5::Version::Model::FEzAcceptVersion"
+      }
+    },
+    "VersionModel": {
+      "arrays": [
+        {
+          "className": "FVersionModelArrayLoader",
+          "ctor": [
+            "namespaceName"
+          ],
+          "ezType": "Gs2::UE5::Version::Model::FEzVersionModel",
+          "iterator": "VersionModels",
+          "limit": true
+        }
+      ],
+      "standalone": {
+        "className": "FVersionModelLoader",
+        "ctor": [
+          "namespaceName",
+          "versionName"
+        ],
+        "ezType": "Gs2::UE5::Version::Model::FEzVersionModel"
+      }
+    }
+  },
+  "service": "version",
+  "unhostedActions": [
+    "CheckVersion"
+  ]
+}

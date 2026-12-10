@@ -1,0 +1,156 @@
+{
+  "actions": {
+    "Gs2Ranking:PutScore": {
+      "domainModel": "RankingCategory",
+      "ezName": "PutScore",
+      "loader": null,
+      "stampSheet": false
+    },
+    "Gs2Ranking:Subscribe": {
+      "domainModel": "RankingCategory",
+      "ezName": "Subscribe",
+      "loader": null,
+      "stampSheet": false
+    },
+    "Gs2Ranking:Unsubscribe": {
+      "domainModel": "SubscribeUser",
+      "ezName": "Unsubscribe",
+      "loader": "SubscribeUser",
+      "params": [
+        "duplicationAvoider"
+      ],
+      "stampSheet": false
+    }
+  },
+  "loaders": {
+    "CategoryModel": {
+      "arrays": [
+        {
+          "className": "FCategoryModelArrayLoader",
+          "ctor": [
+            "namespaceName"
+          ],
+          "ezType": "Gs2::UE5::Ranking::Model::FEzCategoryModel",
+          "iterator": "CategoryModels",
+          "limit": true
+        }
+      ],
+      "standalone": {
+        "className": "FCategoryModelLoader",
+        "ctor": [
+          "namespaceName",
+          "categoryName"
+        ],
+        "ezType": "Gs2::UE5::Ranking::Model::FEzCategoryModel"
+      }
+    },
+    "CategoryModel.globalRankingSetting.additionalScopes": {
+      "arrays": [
+        {
+          "className": "FCategoryModelGlobalRankingSettingScopeArrayLoader",
+          "ctor": [
+            "namespaceName",
+            "categoryName"
+          ],
+          "ezType": "Gs2::UE5::Ranking::Model::FEzScope"
+        }
+      ],
+      "element": "Scope",
+      "parent": "CategoryModel.globalRankingSetting",
+      "standalone": {
+        "className": "FCategoryModelGlobalRankingSettingScopeLoader",
+        "ctor": [
+          "namespaceName",
+          "categoryName",
+          "scopeName"
+        ],
+        "elementKey": {
+          "kind": "member",
+          "name": "scopeName"
+        },
+        "ezType": "Gs2::UE5::Ranking::Model::FEzScope"
+      }
+    },
+    "Ranking": {
+      "arrays": [
+        {
+          "className": "FRankingArrayLoader",
+          "ctor": [
+            "namespaceName",
+            "categoryName",
+            "additionalScopeName"
+          ],
+          "ezType": "Gs2::UE5::Ranking::Model::FEzRanking",
+          "iterator": "Rankings",
+          "limit": true
+        }
+      ],
+      "standalone": {
+        "className": "FRankingLoader",
+        "ctor": [
+          "namespaceName",
+          "categoryName",
+          "additionalScopeName",
+          "scorerUserId",
+          "index"
+        ],
+        "ezType": "Gs2::UE5::Ranking::Model::FEzRanking"
+      }
+    },
+    "Score": {
+      "arrays": [
+        {
+          "className": "FScoreArrayLoader",
+          "ctor": [
+            "namespaceName",
+            "categoryName",
+            "scorerUserId"
+          ],
+          "ezType": "Gs2::UE5::Ranking::Model::FEzScore",
+          "iterator": "Scores",
+          "limit": true
+        }
+      ],
+      "standalone": {
+        "className": "FScoreLoader",
+        "ctor": [
+          "namespaceName",
+          "categoryName",
+          "scorerUserId",
+          "uniqueId"
+        ],
+        "ezType": "Gs2::UE5::Ranking::Model::FEzScore"
+      }
+    },
+    "SubscribeUser": {
+      "arrays": [
+        {
+          "className": "FSubscribeUserArrayLoader",
+          "ctor": [
+            "namespaceName",
+            "categoryName",
+            "additionalScopeName"
+          ],
+          "ezType": "Gs2::UE5::Ranking::Model::FEzSubscribeUser",
+          "iterator": "SubscribeUsers",
+          "limit": true
+        }
+      ],
+      "standalone": {
+        "className": "FSubscribeUserLoader",
+        "ctor": [
+          "namespaceName",
+          "categoryName",
+          "targetUserId",
+          "additionalScopeName"
+        ],
+        "ezType": "Gs2::UE5::Ranking::Model::FEzSubscribeUser"
+      }
+    }
+  },
+  "service": "ranking",
+  "unhostedActions": [
+    "PutScore",
+    "Subscribe"
+  ]
+}

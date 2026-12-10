@@ -1,0 +1,259 @@
+{
+  "actions": {
+    "Gs2Inventory:ConsumeBigItem": {
+      "domainModel": "BigItem",
+      "ezName": "ConsumeBigItem",
+      "loader": "BigItem",
+      "params": [
+        "consumeCount",
+        "duplicationAvoider"
+      ],
+      "stampSheet": false
+    },
+    "Gs2Inventory:ConsumeItemSet": {
+      "domainModel": "ItemSet",
+      "ezName": "Consume",
+      "loader": "ItemSet",
+      "params": [
+        "consumeCount",
+        "duplicationAvoider"
+      ],
+      "stampSheet": false
+    },
+    "Gs2Inventory:ConsumeSimpleItems": {
+      "domainModel": "SimpleInventory",
+      "ezName": "ConsumeSimpleItems",
+      "loader": null,
+      "stampSheet": false
+    }
+  },
+  "loaders": {
+    "BigInventoryModel": {
+      "arrays": [
+        {
+          "className": "FBigInventoryModelArrayLoader",
+          "ctor": [
+            "namespaceName"
+          ],
+          "ezType": "Gs2::UE5::Inventory::Model::FEzBigInventoryModel",
+          "iterator": "BigInventoryModels",
+          "limit": true
+        }
+      ],
+      "standalone": {
+        "className": "FBigInventoryModelLoader",
+        "ctor": [
+          "namespaceName",
+          "inventoryName"
+        ],
+        "ezType": "Gs2::UE5::Inventory::Model::FEzBigInventoryModel"
+      }
+    },
+    "BigItem": {
+      "arrays": [
+        {
+          "className": "FBigItemArrayLoader",
+          "ctor": [
+            "namespaceName",
+            "inventoryName"
+          ],
+          "ezType": "Gs2::UE5::Inventory::Model::FEzBigItem",
+          "iterator": "BigItems",
+          "limit": true
+        }
+      ],
+      "standalone": {
+        "className": "FBigItemLoader",
+        "ctor": [
+          "namespaceName",
+          "inventoryName",
+          "itemName"
+        ],
+        "ezType": "Gs2::UE5::Inventory::Model::FEzBigItem"
+      }
+    },
+    "BigItemModel": {
+      "arrays": [
+        {
+          "className": "FBigItemModelArrayLoader",
+          "ctor": [
+            "namespaceName",
+            "inventoryName"
+          ],
+          "ezType": "Gs2::UE5::Inventory::Model::FEzBigItemModel",
+          "iterator": "BigItemModels",
+          "limit": true
+        }
+      ],
+      "standalone": {
+        "className": "FBigItemModelLoader",
+        "ctor": [
+          "namespaceName",
+          "inventoryName",
+          "itemName"
+        ],
+        "ezType": "Gs2::UE5::Inventory::Model::FEzBigItemModel"
+      }
+    },
+    "Inventory": {
+      "arrays": [
+        {
+          "className": "FInventoryArrayLoader",
+          "ctor": [
+            "namespaceName"
+          ],
+          "ezType": "Gs2::UE5::Inventory::Model::FEzInventory",
+          "iterator": "Inventories",
+          "limit": true
+        }
+      ],
+      "standalone": {
+        "className": "FInventoryLoader",
+        "ctor": [
+          "namespaceName",
+          "inventoryName"
+        ],
+        "ezType": "Gs2::UE5::Inventory::Model::FEzInventory"
+      }
+    },
+    "InventoryModel": {
+      "arrays": [
+        {
+          "className": "FInventoryModelArrayLoader",
+          "ctor": [
+            "namespaceName"
+          ],
+          "ezType": "Gs2::UE5::Inventory::Model::FEzInventoryModel",
+          "iterator": "InventoryModels",
+          "limit": true
+        }
+      ],
+      "standalone": {
+        "className": "FInventoryModelLoader",
+        "ctor": [
+          "namespaceName",
+          "inventoryName"
+        ],
+        "ezType": "Gs2::UE5::Inventory::Model::FEzInventoryModel"
+      }
+    },
+    "ItemModel": {
+      "arrays": [
+        {
+          "className": "FItemModelArrayLoader",
+          "ctor": [
+            "namespaceName",
+            "inventoryName"
+          ],
+          "ezType": "Gs2::UE5::Inventory::Model::FEzItemModel",
+          "iterator": "ItemModels",
+          "limit": true
+        }
+      ],
+      "standalone": {
+        "className": "FItemModelLoader",
+        "ctor": [
+          "namespaceName",
+          "inventoryName",
+          "itemName"
+        ],
+        "ezType": "Gs2::UE5::Inventory::Model::FEzItemModel"
+      }
+    },
+    "ItemSet": {
+      "arrays": [
+        {
+          "className": "FItemSetArrayLoader",
+          "ctor": [
+            "namespaceName",
+            "inventoryName"
+          ],
+          "ezType": "Gs2::UE5::Inventory::Model::FEzItemSet",
+          "iterator": "ItemSets",
+          "limit": true
+        }
+      ],
+      "standalone": {
+        "className": "FItemSetLoader",
+        "ctor": [
+          "namespaceName",
+          "inventoryName",
+          "itemName",
+          "itemSetName"
+        ],
+        "ezType": "Gs2::UE5::Inventory::Model::FEzItemSet"
+      }
+    },
+    "SimpleInventoryModel": {
+      "arrays": [
+        {
+          "className": "FSimpleInventoryModelArrayLoader",
+          "ctor": [
+            "namespaceName"
+          ],
+          "ezType": "Gs2::UE5::Inventory::Model::FEzSimpleInventoryModel",
+          "iterator": "SimpleInventoryModels",
+          "limit": true
+        }
+      ],
+      "standalone": {
+        "className": "FSimpleInventoryModelLoader",
+        "ctor": [
+          "namespaceName",
+          "inventoryName"
+        ],
+        "ezType": "Gs2::UE5::Inventory::Model::FEzSimpleInventoryModel"
+      }
+    },
+    "SimpleItem": {
+      "arrays": [
+        {
+          "className": "FSimpleItemArrayLoader",
+          "ctor": [
+            "namespaceName",
+            "inventoryName"
+          ],
+          "ezType": "Gs2::UE5::Inventory::Model::FEzSimpleItem",
+          "iterator": "SimpleItems",
+          "limit": true
+        }
+      ],
+      "standalone": {
+        "className": "FSimpleItemLoader",
+        "ctor": [
+          "namespaceName",
+          "inventoryName",
+          "itemName"
+        ],
+        "ezType": "Gs2::UE5::Inventory::Model::FEzSimpleItem"
+      }
+    },
+    "SimpleItemModel": {
+      "arrays": [
+        {
+          "className": "FSimpleItemModelArrayLoader",
+          "ctor": [
+            "namespaceName",
+            "inventoryName"
+          ],
+          "ezType": "Gs2::UE5::Inventory::Model::FEzSimpleItemModel",
+          "iterator": "SimpleItemModels",
+          "limit": true
+        }
+      ],
+      "standalone": {
+        "className": "FSimpleItemModelLoader",
+        "ctor": [
+          "namespaceName",
+          "inventoryName",
+          "itemName"
+        ],
+        "ezType": "Gs2::UE5::Inventory::Model::FEzSimpleItemModel"
+      }
+    }
+  },
+  "service": "inventory",
+  "unhostedActions": [
+    "ConsumeSimpleItems"
+  ]
+}

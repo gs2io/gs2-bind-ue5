@@ -1,0 +1,26 @@
+{
+  "actions": {
+    "Gs2Realtime:Now": {
+      "domainModel": null,
+      "ezName": "Now",
+      "loader": null,
+      "stampSheet": false
+    }
+  },
+  "loaders": {
+    "Room": {
+      "standalone": {
+        "className": "FRoomLoader",
+        "ctor": [
+          "namespaceName",
+          "roomName"
+        ],
+        "ezType": "Gs2::UE5::Realtime::Model::FEzRoom"
+      }
+    }
+  },
+  "service": "realtime",
+  "unhostedActions": [
+    "Now"
+  ]
+}

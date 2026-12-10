@@ -1,0 +1,84 @@
+{
+  "actions": {
+    "Gs2SeasonRating:Vote": {
+      "domainModel": "Namespace",
+      "ezName": "Vote",
+      "loader": null,
+      "stampSheet": false
+    },
+    "Gs2SeasonRating:VoteMultiple": {
+      "domainModel": "Namespace",
+      "ezName": "VoteMultiple",
+      "loader": null,
+      "stampSheet": false
+    }
+  },
+  "loaders": {
+    "Ballot": {
+      "standalone": {
+        "className": "FBallotLoader",
+        "ctor": [
+          "namespaceName",
+          "seasonName",
+          "sessionName",
+          "numberOfPlayer",
+          "keyId"
+        ],
+        "ezType": "Gs2::UE5::SeasonRating::Model::FEzSignedBallot"
+      }
+    },
+    "SeasonModel": {
+      "arrays": [
+        {
+          "className": "FSeasonModelArrayLoader",
+          "ctor": [
+            "namespaceName"
+          ],
+          "ezType": "Gs2::UE5::SeasonRating::Model::FEzSeasonModel",
+          "iterator": "SeasonModels",
+          "limit": true
+        }
+      ],
+      "standalone": {
+        "className": "FSeasonModelLoader",
+        "ctor": [
+          "namespaceName",
+          "seasonName"
+        ],
+        "ezType": "Gs2::UE5::SeasonRating::Model::FEzSeasonModel"
+      }
+    },
+    "SeasonModel.tiers": {
+      "arrays": [
+        {
+          "className": "FSeasonModelTierModelArrayLoader",
+          "ctor": [
+            "namespaceName",
+            "seasonName"
+          ],
+          "ezType": "Gs2::UE5::SeasonRating::Model::FEzTierModel"
+        }
+      ],
+      "element": "TierModel",
+      "parent": "SeasonModel",
+      "standalone": {
+        "className": "FSeasonModelTierModelLoader",
+        "ctor": [
+          "namespaceName",
+          "seasonName",
+          "tierModelIndex"
+        ],
+        "elementKey": {
+          "kind": "index",
+          "name": "tierModelIndex"
+        },
+        "ezType": "Gs2::UE5::SeasonRating::Model::FEzTierModel"
+      }
+    }
+  },
+  "service": "seasonRating",
+  "unhostedActions": [
+    "Vote",
+    "VoteMultiple"
+  ]
+}

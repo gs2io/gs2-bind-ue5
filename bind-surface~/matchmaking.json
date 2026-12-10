@@ -1,0 +1,306 @@
+{
+  "actions": {
+    "Gs2Matchmaking:CancelMatchmaking": {
+      "domainModel": "Gathering",
+      "ezName": "CancelMatchmaking",
+      "loader": "Gathering",
+      "params": [
+        "duplicationAvoider"
+      ],
+      "stampSheet": false
+    },
+    "Gs2Matchmaking:CreateGathering": {
+      "domainModel": "User",
+      "ezName": "CreateGathering",
+      "loader": null,
+      "stampSheet": false
+    },
+    "Gs2Matchmaking:EarlyComplete": {
+      "domainModel": "Gathering",
+      "ezName": "EarlyCompleteMatchmaking",
+      "loader": "Gathering",
+      "params": [
+        "duplicationAvoider"
+      ],
+      "stampSheet": false
+    },
+    "Gs2Matchmaking:Ping": {
+      "domainModel": "Gathering",
+      "ezName": "Ping",
+      "loader": "Gathering",
+      "params": [
+        "duplicationAvoider"
+      ],
+      "stampSheet": false
+    },
+    "Gs2Matchmaking:UpdateGathering": {
+      "domainModel": "Gathering",
+      "ezName": "UpdateGathering",
+      "loader": "Gathering",
+      "params": [
+        "attributeRanges",
+        "duplicationAvoider"
+      ],
+      "stampSheet": false
+    },
+    "Gs2Matchmaking:Vote": {
+      "domainModel": "Namespace",
+      "ezName": "Vote",
+      "loader": null,
+      "stampSheet": false
+    },
+    "Gs2Matchmaking:VoteMultiple": {
+      "domainModel": "Namespace",
+      "ezName": "VoteMultiple",
+      "loader": null,
+      "stampSheet": false
+    }
+  },
+  "loaders": {
+    "Ballot": {
+      "standalone": {
+        "className": "FBallotLoader",
+        "ctor": [
+          "namespaceName",
+          "ratingName",
+          "gatheringName",
+          "numberOfPlayer",
+          "keyId"
+        ],
+        "ezType": "Gs2::UE5::Matchmaking::Model::FEzSignedBallot"
+      }
+    },
+    "Gathering": {
+      "standalone": {
+        "className": "FGatheringLoader",
+        "ctor": [
+          "namespaceName",
+          "gatheringName"
+        ],
+        "ezType": "Gs2::UE5::Matchmaking::Model::FEzGathering"
+      }
+    },
+    "Gathering.attributeRanges": {
+      "arrays": [
+        {
+          "className": "FGatheringAttributeRangeArrayLoader",
+          "ctor": [
+            "namespaceName",
+            "gatheringName"
+          ],
+          "ezType": "Gs2::UE5::Matchmaking::Model::FEzAttributeRange"
+        }
+      ],
+      "element": "AttributeRange",
+      "parent": "Gathering",
+      "standalone": {
+        "className": "FGatheringAttributeRangeLoader",
+        "ctor": [
+          "namespaceName",
+          "gatheringName",
+          "attributeRangeName"
+        ],
+        "elementKey": {
+          "kind": "member",
+          "name": "attributeRangeName"
+        },
+        "ezType": "Gs2::UE5::Matchmaking::Model::FEzAttributeRange"
+      }
+    },
+    "Gathering.capacityOfRoles": {
+      "arrays": [
+        {
+          "className": "FGatheringCapacityOfRoleArrayLoader",
+          "ctor": [
+            "namespaceName",
+            "gatheringName"
+          ],
+          "ezType": "Gs2::UE5::Matchmaking::Model::FEzCapacityOfRole"
+        }
+      ],
+      "element": "CapacityOfRole",
+      "parent": "Gathering",
+      "standalone": {
+        "className": "FGatheringCapacityOfRoleLoader",
+        "ctor": [
+          "namespaceName",
+          "gatheringName",
+          "capacityOfRoleRoleName"
+        ],
+        "elementKey": {
+          "kind": "member",
+          "name": "capacityOfRoleRoleName"
+        },
+        "ezType": "Gs2::UE5::Matchmaking::Model::FEzCapacityOfRole"
+      }
+    },
+    "Gathering.capacityOfRoles.participants": {
+      "arrays": [
+        {
+          "className": "FGatheringCapacityOfRolePlayerArrayLoader",
+          "ctor": [
+            "namespaceName",
+            "gatheringName",
+            "capacityOfRoleRoleName"
+          ],
+          "ezType": "Gs2::UE5::Matchmaking::Model::FEzPlayer"
+        }
+      ],
+      "element": "Player",
+      "parent": "Gathering.capacityOfRoles",
+      "standalone": {
+        "className": "FGatheringCapacityOfRolePlayerLoader",
+        "ctor": [
+          "namespaceName",
+          "gatheringName",
+          "capacityOfRoleRoleName",
+          "playerUserId"
+        ],
+        "elementKey": {
+          "kind": "member",
+          "name": "playerUserId"
+        },
+        "ezType": "Gs2::UE5::Matchmaking::Model::FEzPlayer"
+      }
+    },
+    "Gathering.capacityOfRoles.participants.attributes": {
+      "arrays": [
+        {
+          "className": "FGatheringCapacityOfRolePlayerAttributeArrayLoader",
+          "ctor": [
+            "namespaceName",
+            "gatheringName",
+            "capacityOfRoleRoleName",
+            "playerUserId"
+          ],
+          "ezType": "Gs2::UE5::Matchmaking::Model::FEzAttribute"
+        }
+      ],
+      "element": "Attribute",
+      "parent": "Gathering.capacityOfRoles.participants",
+      "standalone": {
+        "className": "FGatheringCapacityOfRolePlayerAttributeLoader",
+        "ctor": [
+          "namespaceName",
+          "gatheringName",
+          "capacityOfRoleRoleName",
+          "playerUserId",
+          "attributeName"
+        ],
+        "elementKey": {
+          "kind": "member",
+          "name": "attributeName"
+        },
+        "ezType": "Gs2::UE5::Matchmaking::Model::FEzAttribute"
+      }
+    },
+    "JoinedSeasonGathering": {
+      "arrays": [
+        {
+          "className": "FJoinedSeasonGatheringArrayLoader",
+          "ctor": [
+            "namespaceName",
+            "seasonName",
+            "season"
+          ],
+          "ezType": "Gs2::UE5::Matchmaking::Model::FEzJoinedSeasonGathering",
+          "iterator": "JoinedSeasonGatherings",
+          "limit": true
+        }
+      ],
+      "standalone": {
+        "className": "FJoinedSeasonGatheringLoader",
+        "ctor": [
+          "namespaceName",
+          "seasonName",
+          "season"
+        ],
+        "ezType": "Gs2::UE5::Matchmaking::Model::FEzJoinedSeasonGathering"
+      }
+    },
+    "Rating": {
+      "arrays": [
+        {
+          "className": "FRatingArrayLoader",
+          "ctor": [
+            "namespaceName"
+          ],
+          "ezType": "Gs2::UE5::Matchmaking::Model::FEzRating",
+          "iterator": "Ratings",
+          "limit": true
+        }
+      ],
+      "standalone": {
+        "className": "FRatingLoader",
+        "ctor": [
+          "namespaceName",
+          "ratingName"
+        ],
+        "ezType": "Gs2::UE5::Matchmaking::Model::FEzRating"
+      }
+    },
+    "RatingModel": {
+      "arrays": [
+        {
+          "className": "FRatingModelArrayLoader",
+          "ctor": [
+            "namespaceName"
+          ],
+          "ezType": "Gs2::UE5::Matchmaking::Model::FEzRatingModel",
+          "iterator": "RatingModels",
+          "limit": true
+        }
+      ],
+      "standalone": {
+        "className": "FRatingModelLoader",
+        "ctor": [
+          "namespaceName",
+          "ratingName"
+        ],
+        "ezType": "Gs2::UE5::Matchmaking::Model::FEzRatingModel"
+      }
+    },
+    "SeasonGathering": {
+      "standalone": {
+        "className": "FSeasonGatheringLoader",
+        "ctor": [
+          "namespaceName",
+          "seasonName",
+          "season",
+          "tier",
+          "seasonGatheringName"
+        ],
+        "ezType": "Gs2::UE5::Matchmaking::Model::FEzSeasonGathering"
+      }
+    },
+    "SeasonModel": {
+      "arrays": [
+        {
+          "className": "FSeasonModelArrayLoader",
+          "ctor": [
+            "namespaceName"
+          ],
+          "ezType": "Gs2::UE5::Matchmaking::Model::FEzSeasonModel",
+          "iterator": "SeasonModels",
+          "limit": true
+        }
+      ],
+      "standalone": {
+        "className": "FSeasonModelLoader",
+        "ctor": [
+          "namespaceName",
+          "seasonName"
+        ],
+        "ezType": "Gs2::UE5::Matchmaking::Model::FEzSeasonModel"
+      }
+    }
+  },
+  "service": "matchmaking",
+  "unhostedActions": [
+    "CreateGathering",
+    "DoMatchmaking",
+    "DoSeasonMatchmaking",
+    "Vote",
+    "VoteMultiple"
+  ]
+}

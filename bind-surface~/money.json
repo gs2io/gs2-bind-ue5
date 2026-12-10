@@ -1,0 +1,29 @@
+{
+  "actions": {
+    "Gs2Money:Withdraw": {
+      "domainModel": "Wallet",
+      "ezName": "Withdraw",
+      "loader": "Wallet",
+      "params": [
+        "count",
+        "paidOnly",
+        "duplicationAvoider"
+      ],
+      "stampSheet": false
+    }
+  },
+  "loaders": {
+    "Wallet": {
+      "standalone": {
+        "className": "FWalletLoader",
+        "ctor": [
+          "namespaceName",
+          "slot"
+        ],
+        "ezType": "Gs2::UE5::Money::Model::FEzWallet"
+      }
+    }
+  },
+  "service": "money",
+  "unhostedActions": []
+}

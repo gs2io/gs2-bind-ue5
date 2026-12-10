@@ -1,0 +1,91 @@
+{
+  "actions": {
+    "Gs2Buff:ApplyBuff": {
+      "domainModel": "Buff",
+      "ezName": "ApplyBuff",
+      "loader": null,
+      "stampSheet": false
+    }
+  },
+  "loaders": {
+    "BuffEntryModel": {
+      "arrays": [
+        {
+          "className": "FBuffEntryModelArrayLoader",
+          "ctor": [
+            "namespaceName"
+          ],
+          "ezType": "Gs2::UE5::Buff::Model::FEzBuffEntryModel",
+          "iterator": "BuffEntryModels",
+          "limit": true
+        }
+      ],
+      "standalone": {
+        "className": "FBuffEntryModelLoader",
+        "ctor": [
+          "namespaceName",
+          "buffEntryName"
+        ],
+        "ezType": "Gs2::UE5::Buff::Model::FEzBuffEntryModel"
+      }
+    },
+    "BuffEntryModel.targetAction.conditionGrns": {
+      "arrays": [
+        {
+          "className": "FBuffEntryModelBuffTargetActionBuffTargetGrnArrayLoader",
+          "ctor": [
+            "namespaceName",
+            "buffEntryName"
+          ],
+          "ezType": "Gs2::UE5::Buff::Model::FEzBuffTargetGrn"
+        }
+      ],
+      "element": "BuffTargetGrn",
+      "parent": "BuffEntryModel.targetAction",
+      "standalone": {
+        "className": "FBuffEntryModelBuffTargetActionBuffTargetGrnLoader",
+        "ctor": [
+          "namespaceName",
+          "buffEntryName",
+          "buffTargetGrnIndex"
+        ],
+        "elementKey": {
+          "kind": "index",
+          "name": "buffTargetGrnIndex"
+        },
+        "ezType": "Gs2::UE5::Buff::Model::FEzBuffTargetGrn"
+      }
+    },
+    "BuffEntryModel.targetModel.conditionGrns": {
+      "arrays": [
+        {
+          "className": "FBuffEntryModelBuffTargetModelBuffTargetGrnArrayLoader",
+          "ctor": [
+            "namespaceName",
+            "buffEntryName"
+          ],
+          "ezType": "Gs2::UE5::Buff::Model::FEzBuffTargetGrn"
+        }
+      ],
+      "element": "BuffTargetGrn",
+      "parent": "BuffEntryModel.targetModel",
+      "standalone": {
+        "className": "FBuffEntryModelBuffTargetModelBuffTargetGrnLoader",
+        "ctor": [
+          "namespaceName",
+          "buffEntryName",
+          "buffTargetGrnIndex"
+        ],
+        "elementKey": {
+          "kind": "index",
+          "name": "buffTargetGrnIndex"
+        },
+        "ezType": "Gs2::UE5::Buff::Model::FEzBuffTargetGrn"
+      }
+    }
+  },
+  "service": "buff",
+  "unhostedActions": [
+    "ApplyBuff"
+  ]
+}

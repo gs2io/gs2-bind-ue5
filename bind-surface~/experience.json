@@ -1,0 +1,99 @@
+{
+  "actions": {
+    "Gs2Experience:SetLevelSync": {
+      "domainModel": "LevelSync",
+      "ezName": "SetLevelSync",
+      "loader": "LevelSync",
+      "params": [
+        "propertyIds",
+        "duplicationAvoider"
+      ],
+      "stampSheet": false
+    }
+  },
+  "loaders": {
+    "ExperienceModel": {
+      "arrays": [
+        {
+          "className": "FExperienceModelArrayLoader",
+          "ctor": [
+            "namespaceName"
+          ],
+          "ezType": "Gs2::UE5::Experience::Model::FEzExperienceModel",
+          "iterator": "ExperienceModels",
+          "limit": true
+        }
+      ],
+      "standalone": {
+        "className": "FExperienceModelLoader",
+        "ctor": [
+          "namespaceName",
+          "experienceName"
+        ],
+        "ezType": "Gs2::UE5::Experience::Model::FEzExperienceModel"
+      }
+    },
+    "ExperienceModel.acquireActionRates": {
+      "arrays": [
+        {
+          "className": "FExperienceModelAcquireActionRateArrayLoader",
+          "ctor": [
+            "namespaceName",
+            "experienceName"
+          ],
+          "ezType": "Gs2::UE5::Experience::Model::FEzAcquireActionRate"
+        }
+      ],
+      "element": "AcquireActionRate",
+      "parent": "ExperienceModel",
+      "standalone": {
+        "className": "FExperienceModelAcquireActionRateLoader",
+        "ctor": [
+          "namespaceName",
+          "experienceName",
+          "acquireActionRateIndex"
+        ],
+        "elementKey": {
+          "kind": "index",
+          "name": "acquireActionRateIndex"
+        },
+        "ezType": "Gs2::UE5::Experience::Model::FEzAcquireActionRate"
+      }
+    },
+    "LevelSync": {
+      "standalone": {
+        "className": "FLevelSyncLoader",
+        "ctor": [
+          "namespaceName",
+          "experienceName"
+        ],
+        "ezType": "Gs2::UE5::Experience::Model::FEzLevelSync"
+      }
+    },
+    "Status": {
+      "arrays": [
+        {
+          "className": "FStatusArrayLoader",
+          "ctor": [
+            "namespaceName",
+            "experienceName"
+          ],
+          "ezType": "Gs2::UE5::Experience::Model::FEzStatus",
+          "iterator": "Statuses",
+          "limit": true
+        }
+      ],
+      "standalone": {
+        "className": "FStatusLoader",
+        "ctor": [
+          "namespaceName",
+          "experienceName",
+          "propertyId"
+        ],
+        "ezType": "Gs2::UE5::Experience::Model::FEzStatus"
+      }
+    }
+  },
+  "service": "experience",
+  "unhostedActions": []
+}

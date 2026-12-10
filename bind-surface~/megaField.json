@@ -1,0 +1,101 @@
+{
+  "actions": {
+    "Gs2MegaField:Action": {
+      "domainModel": "Spatial",
+      "ezName": "Update",
+      "loader": "Spatial",
+      "params": [
+        "position",
+        "scopes",
+        "duplicationAvoider"
+      ],
+      "stampSheet": false
+    }
+  },
+  "loaders": {
+    "AreaModel": {
+      "arrays": [
+        {
+          "className": "FAreaModelArrayLoader",
+          "ctor": [
+            "namespaceName"
+          ],
+          "ezType": "Gs2::UE5::MegaField::Model::FEzAreaModel",
+          "iterator": "AreaModels",
+          "limit": true
+        }
+      ],
+      "standalone": {
+        "className": "FAreaModelLoader",
+        "ctor": [
+          "namespaceName",
+          "areaModelName"
+        ],
+        "ezType": "Gs2::UE5::MegaField::Model::FEzAreaModel"
+      }
+    },
+    "AreaModel.layerModels": {
+      "arrays": [
+        {
+          "className": "FAreaModelLayerModelArrayLoader",
+          "ctor": [
+            "namespaceName",
+            "areaModelName"
+          ],
+          "ezType": "Gs2::UE5::MegaField::Model::FEzLayerModel"
+        }
+      ],
+      "element": "LayerModel",
+      "parent": "AreaModel",
+      "standalone": {
+        "className": "FAreaModelLayerModelLoader",
+        "ctor": [
+          "namespaceName",
+          "areaModelName",
+          "layerModelIndex"
+        ],
+        "elementKey": {
+          "kind": "index",
+          "name": "layerModelIndex"
+        },
+        "ezType": "Gs2::UE5::MegaField::Model::FEzLayerModel"
+      }
+    },
+    "LayerModel": {
+      "arrays": [
+        {
+          "className": "FLayerModelArrayLoader",
+          "ctor": [
+            "namespaceName",
+            "areaModelName"
+          ],
+          "ezType": "Gs2::UE5::MegaField::Model::FEzLayerModel",
+          "iterator": "LayerModels",
+          "limit": true
+        }
+      ],
+      "standalone": {
+        "className": "FLayerModelLoader",
+        "ctor": [
+          "namespaceName",
+          "areaModelName",
+          "layerModelName"
+        ],
+        "ezType": "Gs2::UE5::MegaField::Model::FEzLayerModel"
+      }
+    },
+    "Spatial": {
+      "standalone": {
+        "className": "FSpatialLoader",
+        "ctor": [
+          "namespaceName",
+          "areaModelName",
+          "layerModelName"
+        ],
+        "ezType": "Gs2::UE5::MegaField::Model::FEzSpatial"
+      }
+    }
+  },
+  "service": "megaField",
+  "unhostedActions": []
+}

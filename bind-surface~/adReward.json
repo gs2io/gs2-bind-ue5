@@ -1,0 +1,16 @@
+{
+  "actions": {},
+  "loaders": {
+    "Point": {
+      "standalone": {
+        "className": "FPointLoader",
+        "ctor": [
+          "namespaceName"
+        ],
+        "ezType": "Gs2::UE5::AdReward::Model::FEzPoint"
+      }
+    }
+  },
+  "service": "adReward",
+  "unhostedActions": []
+}

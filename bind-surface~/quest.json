@@ -1,0 +1,369 @@
+{
+  "actions": {
+    "Gs2Quest:DeleteProgress": {
+      "domainModel": "Progress",
+      "ezName": "DeleteProgress",
+      "loader": "Progress",
+      "params": [
+        "duplicationAvoider"
+      ],
+      "stampSheet": false
+    },
+    "Gs2Quest:End": {
+      "domainModel": "Progress",
+      "ezName": "End",
+      "loader": "Progress",
+      "params": [
+        "isComplete",
+        "rewards",
+        "config",
+        "duplicationAvoider"
+      ],
+      "stampSheet": true,
+      "studioModel": "Progress"
+    },
+    "Gs2Quest:Start": {
+      "domainModel": "User",
+      "ezName": "Start",
+      "loader": "QuestModel",
+      "params": [
+        "force",
+        "config",
+        "duplicationAvoider"
+      ],
+      "stampSheet": true,
+      "studioModel": "QuestModel"
+    }
+  },
+  "loaders": {
+    "CompletedQuestList": {
+      "arrays": [
+        {
+          "className": "FCompletedQuestListArrayLoader",
+          "ctor": [
+            "namespaceName"
+          ],
+          "ezType": "Gs2::UE5::Quest::Model::FEzCompletedQuestList",
+          "iterator": "CompletedQuestLists",
+          "limit": true
+        }
+      ],
+      "standalone": {
+        "className": "FCompletedQuestListLoader",
+        "ctor": [
+          "namespaceName",
+          "questGroupName"
+        ],
+        "ezType": "Gs2::UE5::Quest::Model::FEzCompletedQuestList"
+      }
+    },
+    "Progress": {
+      "standalone": {
+        "className": "FProgressLoader",
+        "ctor": [
+          "namespaceName"
+        ],
+        "ezType": "Gs2::UE5::Quest::Model::FEzProgress"
+      }
+    },
+    "Progress.failedRewards": {
+      "arrays": [
+        {
+          "className": "FProgressFailedRewardArrayLoader",
+          "ctor": [
+            "namespaceName"
+          ],
+          "ezType": "Gs2::UE5::Quest::Model::FEzReward"
+        }
+      ],
+      "element": "FailedReward",
+      "parent": "Progress",
+      "standalone": {
+        "className": "FProgressFailedRewardLoader",
+        "ctor": [
+          "namespaceName",
+          "failedRewardIndex"
+        ],
+        "elementKey": {
+          "kind": "index",
+          "name": "failedRewardIndex"
+        },
+        "ezType": "Gs2::UE5::Quest::Model::FEzReward"
+      }
+    },
+    "Progress.rewards": {
+      "arrays": [
+        {
+          "className": "FProgressRewardArrayLoader",
+          "ctor": [
+            "namespaceName"
+          ],
+          "ezType": "Gs2::UE5::Quest::Model::FEzReward"
+        }
+      ],
+      "element": "Reward",
+      "parent": "Progress",
+      "standalone": {
+        "className": "FProgressRewardLoader",
+        "ctor": [
+          "namespaceName",
+          "rewardIndex"
+        ],
+        "elementKey": {
+          "kind": "index",
+          "name": "rewardIndex"
+        },
+        "ezType": "Gs2::UE5::Quest::Model::FEzReward"
+      }
+    },
+    "QuestGroupModel": {
+      "arrays": [
+        {
+          "className": "FQuestGroupModelArrayLoader",
+          "ctor": [
+            "namespaceName"
+          ],
+          "ezType": "Gs2::UE5::Quest::Model::FEzQuestGroupModel",
+          "iterator": "QuestGroupModels",
+          "limit": true
+        }
+      ],
+      "standalone": {
+        "className": "FQuestGroupModelLoader",
+        "ctor": [
+          "namespaceName",
+          "questGroupName"
+        ],
+        "ezType": "Gs2::UE5::Quest::Model::FEzQuestGroupModel"
+      }
+    },
+    "QuestGroupModel.quests": {
+      "arrays": [
+        {
+          "className": "FQuestGroupModelQuestModelArrayLoader",
+          "ctor": [
+            "namespaceName",
+            "questGroupName"
+          ],
+          "ezType": "Gs2::UE5::Quest::Model::FEzQuestModel"
+        }
+      ],
+      "element": "QuestModel",
+      "parent": "QuestGroupModel",
+      "standalone": {
+        "className": "FQuestGroupModelQuestModelLoader",
+        "ctor": [
+          "namespaceName",
+          "questGroupName",
+          "questModelIndex"
+        ],
+        "elementKey": {
+          "kind": "index",
+          "name": "questModelIndex"
+        },
+        "ezType": "Gs2::UE5::Quest::Model::FEzQuestModel"
+      }
+    },
+    "QuestModel": {
+      "arrays": [
+        {
+          "className": "FQuestModelArrayLoader",
+          "ctor": [
+            "namespaceName",
+            "questGroupName"
+          ],
+          "ezType": "Gs2::UE5::Quest::Model::FEzQuestModel",
+          "iterator": "QuestModels",
+          "limit": true
+        }
+      ],
+      "standalone": {
+        "className": "FQuestModelLoader",
+        "ctor": [
+          "namespaceName",
+          "questGroupName",
+          "questName"
+        ],
+        "ezType": "Gs2::UE5::Quest::Model::FEzQuestModel"
+      }
+    },
+    "QuestModel.consumeActions": {
+      "arrays": [
+        {
+          "className": "FQuestModelConsumeActionArrayLoader",
+          "ctor": [
+            "namespaceName",
+            "questGroupName",
+            "questName"
+          ],
+          "ezType": "Gs2::UE5::Quest::Model::FEzConsumeAction"
+        }
+      ],
+      "element": "ConsumeAction",
+      "parent": "QuestModel",
+      "standalone": {
+        "className": "FQuestModelConsumeActionLoader",
+        "ctor": [
+          "namespaceName",
+          "questGroupName",
+          "questName",
+          "consumeActionIndex"
+        ],
+        "elementKey": {
+          "kind": "index",
+          "name": "consumeActionIndex"
+        },
+        "ezType": "Gs2::UE5::Quest::Model::FEzConsumeAction"
+      }
+    },
+    "QuestModel.contents": {
+      "arrays": [
+        {
+          "className": "FQuestModelContentsArrayLoader",
+          "ctor": [
+            "namespaceName",
+            "questGroupName",
+            "questName"
+          ],
+          "ezType": "Gs2::UE5::Quest::Model::FEzContents"
+        }
+      ],
+      "element": "Contents",
+      "parent": "QuestModel",
+      "standalone": {
+        "className": "FQuestModelContentsLoader",
+        "ctor": [
+          "namespaceName",
+          "questGroupName",
+          "questName",
+          "contentsIndex"
+        ],
+        "elementKey": {
+          "kind": "index",
+          "name": "contentsIndex"
+        },
+        "ezType": "Gs2::UE5::Quest::Model::FEzContents"
+      }
+    },
+    "QuestModel.contents.completeAcquireActions": {
+      "arrays": [
+        {
+          "className": "FQuestModelContentsAcquireActionArrayLoader",
+          "ctor": [
+            "namespaceName",
+            "questGroupName",
+            "questName",
+            "contentsIndex"
+          ],
+          "ezType": "Gs2::UE5::Quest::Model::FEzAcquireAction"
+        }
+      ],
+      "element": "AcquireAction",
+      "parent": "QuestModel.contents",
+      "standalone": {
+        "className": "FQuestModelContentsAcquireActionLoader",
+        "ctor": [
+          "namespaceName",
+          "questGroupName",
+          "questName",
+          "contentsIndex",
+          "acquireActionIndex"
+        ],
+        "elementKey": {
+          "kind": "index",
+          "name": "acquireActionIndex"
+        },
+        "ezType": "Gs2::UE5::Quest::Model::FEzAcquireAction"
+      }
+    },
+    "QuestModel.failedAcquireActions": {
+      "arrays": [
+        {
+          "className": "FQuestModelFailedAcquireActionArrayLoader",
+          "ctor": [
+            "namespaceName",
+            "questGroupName",
+            "questName"
+          ],
+          "ezType": "Gs2::UE5::Quest::Model::FEzAcquireAction"
+        }
+      ],
+      "element": "FailedAcquireAction",
+      "parent": "QuestModel",
+      "standalone": {
+        "className": "FQuestModelFailedAcquireActionLoader",
+        "ctor": [
+          "namespaceName",
+          "questGroupName",
+          "questName",
+          "failedAcquireActionIndex"
+        ],
+        "elementKey": {
+          "kind": "index",
+          "name": "failedAcquireActionIndex"
+        },
+        "ezType": "Gs2::UE5::Quest::Model::FEzAcquireAction"
+      }
+    },
+    "QuestModel.firstCompleteAcquireActions": {
+      "arrays": [
+        {
+          "className": "FQuestModelFirstCompleteAcquireActionArrayLoader",
+          "ctor": [
+            "namespaceName",
+            "questGroupName",
+            "questName"
+          ],
+          "ezType": "Gs2::UE5::Quest::Model::FEzAcquireAction"
+        }
+      ],
+      "element": "FirstCompleteAcquireAction",
+      "parent": "QuestModel",
+      "standalone": {
+        "className": "FQuestModelFirstCompleteAcquireActionLoader",
+        "ctor": [
+          "namespaceName",
+          "questGroupName",
+          "questName",
+          "firstCompleteAcquireActionIndex"
+        ],
+        "elementKey": {
+          "kind": "index",
+          "name": "firstCompleteAcquireActionIndex"
+        },
+        "ezType": "Gs2::UE5::Quest::Model::FEzAcquireAction"
+      }
+    },
+    "QuestModel.verifyActions": {
+      "arrays": [
+        {
+          "className": "FQuestModelVerifyActionArrayLoader",
+          "ctor": [
+            "namespaceName",
+            "questGroupName",
+            "questName"
+          ],
+          "ezType": "Gs2::UE5::Quest::Model::FEzVerifyAction"
+        }
+      ],
+      "element": "VerifyAction",
+      "parent": "QuestModel",
+      "standalone": {
+        "className": "FQuestModelVerifyActionLoader",
+        "ctor": [
+          "namespaceName",
+          "questGroupName",
+          "questName",
+          "verifyActionIndex"
+        ],
+        "elementKey": {
+          "kind": "index",
+          "name": "verifyActionIndex"
+        },
+        "ezType": "Gs2::UE5::Quest::Model::FEzVerifyAction"
+      }
+    }
+  },
+  "service": "quest",
+  "unhostedActions": []
+}
