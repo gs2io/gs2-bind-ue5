@@ -1,0 +1,28 @@
+{
+  "name": "io.gs2.ue5.bind",
+  "version": "2026.12.1",
+  "displayName": "GS2 Bind for Unreal Engine 5",
+  "description": "Auto-generated uniform loader, subscription, and action bindings over EzGs2 for Unreal Engine 5.",
+  "license": "Apache-2.0",
+  "author": {
+    "name": "Game Server Services, Inc.",
+    "url": "https://gs2.io/",
+    "email": "contact@gs2.io"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/gs2io/gs2-bind-ue5.git"
+  },
+  "dependencies": {
+    "io.gs2.ue5.sdk": "2026.12.1"
+  },
+  "scripts": {
+    "prepack": "node .circleci/scripts/validate-release.mjs"
+  },
+  "files": [
+    "Gs2Bind.uplugin",
+    "Source/",
+    "README.md",
+    "LICENSE"
+  ]
+}
