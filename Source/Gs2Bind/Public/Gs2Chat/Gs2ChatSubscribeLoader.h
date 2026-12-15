@@ -21,6 +21,7 @@
 #include "Gs2BindTypes.h"
 #include "Chat/Model/Gs2ChatEzNotificationType.h"
 #include "Chat/Model/Gs2ChatEzSubscribe.h"
+#include "Chat/Model/Gs2ChatEzTimeSpan.h"
 
 namespace Gs2Bind::Gs2Chat
 {
@@ -68,9 +69,14 @@ namespace Gs2Bind::Gs2Chat
         struct FSubscribeActionParams
         {
             TOptional<TArray<TSharedPtr<Gs2::UE5::Chat::Model::FEzNotificationType>>> NotificationTypes = TOptional<TArray<TSharedPtr<Gs2::UE5::Chat::Model::FEzNotificationType>>>();
+            TOptional<FString> Password = TOptional<FString>();
+            Gs2::UE5::Chat::Model::FEzTimeSpanPtr Ttl = nullptr;
             TOptional<FString> DuplicationAvoider = TOptional<FString>();
             FSubscribeActionParams& WithNotificationTypes(const TOptional<TArray<TSharedPtr<Gs2::UE5::Chat::Model::FEzNotificationType>>>& InNotificationTypes) { NotificationTypes = InNotificationTypes; return *this; }
             FSubscribeActionParams& WithNotificationTypes(const TArray<TSharedPtr<Gs2::UE5::Chat::Model::FEzNotificationType>>& InNotificationTypes) { NotificationTypes = InNotificationTypes; return *this; }
+            FSubscribeActionParams& WithPassword(const TOptional<FString>& InPassword) { Password = InPassword; return *this; }
+            FSubscribeActionParams& WithPassword(const FString& InPassword) { Password = InPassword; return *this; }
+            FSubscribeActionParams& WithTtl(const Gs2::UE5::Chat::Model::FEzTimeSpanPtr& InTtl) { Ttl = InTtl; return *this; }
             FSubscribeActionParams& WithDuplicationAvoider(const TOptional<FString>& InDuplicationAvoider) { DuplicationAvoider = InDuplicationAvoider; return *this; }
             FSubscribeActionParams& WithDuplicationAvoider(const FString& InDuplicationAvoider) { DuplicationAvoider = InDuplicationAvoider; return *this; }
         };
@@ -79,6 +85,8 @@ namespace Gs2Bind::Gs2Chat
             const FGs2BindClientHandle& Client,
             const FGs2BindSessionHandle& Session,
             const TOptional<TArray<TSharedPtr<Gs2::UE5::Chat::Model::FEzNotificationType>>>& InNotificationTypes = TOptional<TArray<TSharedPtr<Gs2::UE5::Chat::Model::FEzNotificationType>>>(),
+            const TOptional<FString>& InPassword = TOptional<FString>(),
+            const Gs2::UE5::Chat::Model::FEzTimeSpanPtr& InTtl = nullptr,
             const TOptional<FString>& InDuplicationAvoider = TOptional<FString>(),
             TFunction<void(const FGs2BindError&)> OnComplete = nullptr
         ) const;
@@ -94,6 +102,8 @@ namespace Gs2Bind::Gs2Chat
                 Client,
                 Session,
                 Params.NotificationTypes,
+                Params.Password,
+                Params.Ttl,
                 Params.DuplicationAvoider,
                 MoveTemp(OnComplete)
             );

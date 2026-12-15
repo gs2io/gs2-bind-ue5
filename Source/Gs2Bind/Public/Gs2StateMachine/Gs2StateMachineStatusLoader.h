@@ -65,6 +65,35 @@ namespace Gs2Bind::Gs2StateMachine
             const FGs2BindSessionHandle& Session
         ) const;
 
+        struct FDeleteParams
+        {
+            TOptional<FString> DuplicationAvoider = TOptional<FString>();
+            FDeleteParams& WithDuplicationAvoider(const TOptional<FString>& InDuplicationAvoider) { DuplicationAvoider = InDuplicationAvoider; return *this; }
+            FDeleteParams& WithDuplicationAvoider(const FString& InDuplicationAvoider) { DuplicationAvoider = InDuplicationAvoider; return *this; }
+        };
+
+        void Delete(
+            const FGs2BindClientHandle& Client,
+            const FGs2BindSessionHandle& Session,
+            const TOptional<FString>& InDuplicationAvoider = TOptional<FString>(),
+            TFunction<void(const FGs2BindError&)> OnComplete = nullptr
+        ) const;
+
+        void Delete(
+            const FGs2BindClientHandle& Client,
+            const FGs2BindSessionHandle& Session,
+            const FDeleteParams& Params,
+            TFunction<void(const FGs2BindError&)> OnComplete = nullptr
+        ) const
+        {
+            Delete(
+                Client,
+                Session,
+                Params.DuplicationAvoider,
+                MoveTemp(OnComplete)
+            );
+        }
+
         struct FEmitParams
         {
             FString EventName;

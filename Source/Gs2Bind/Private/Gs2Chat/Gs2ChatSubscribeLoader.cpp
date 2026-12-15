@@ -266,6 +266,8 @@ namespace Gs2Bind::Gs2Chat
         const FGs2BindClientHandle& Client,
         const FGs2BindSessionHandle& Session,
         const TOptional<TArray<TSharedPtr<Gs2::UE5::Chat::Model::FEzNotificationType>>>& InNotificationTypes,
+        const TOptional<FString>& InPassword,
+        const Gs2::UE5::Chat::Model::FEzTimeSpanPtr& InTtl,
         const TOptional<FString>& InDuplicationAvoider,
         TFunction<void(const FGs2BindError&)> OnComplete
     ) const
@@ -285,7 +287,7 @@ namespace Gs2Bind::Gs2Chat
         const FSubscribeLoader Self = *this;
         const Gs2::UE5::Core::Domain::FGs2DomainPtr Gs2 = Client.Domain;
         const Gs2::UE5::Util::IGameSessionPtr SessionPtr = Session.Session;
-        Gs2Bind::Detail::EnqueueNetworkTask([Self, Gs2, SessionPtr, InNotificationTypes, OnComplete = MoveTemp(OnComplete)]() mutable
+        Gs2Bind::Detail::EnqueueNetworkTask([Self, Gs2, SessionPtr, InNotificationTypes, InPassword, InTtl, OnComplete = MoveTemp(OnComplete)]() mutable
         {
             (void)Self;
             (void)SessionPtr;
@@ -309,7 +311,9 @@ namespace Gs2Bind::Gs2Chat
                 return;
             }
             const auto Future = ActionDomain->Subscribe(
-                InNotificationTypes
+                InNotificationTypes,
+                InPassword,
+                InTtl
             );
             if (!Future.IsValid())
             {
