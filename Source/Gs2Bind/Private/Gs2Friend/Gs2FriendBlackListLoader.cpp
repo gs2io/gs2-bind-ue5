@@ -248,6 +248,79 @@ namespace Gs2Bind::Gs2Friend
         }
     }
 
+    void FBlackListLoader::ApplyBlackList(
+        const FGs2BindClientHandle& Client,
+        const FGs2BindSessionHandle& Session,
+        TFunction<void(const FGs2BindError&)> OnComplete
+    ) const
+    {
+        const bool bSessionOk = Session.HasLiveSession();
+        if (!Client.HasLiveDomain() || !bSessionOk)
+        {
+            const bool bStubOk = !Client.HasLiveDomain() && Client.IsValid() && !Session.HasLiveSession() && Session.IsValid();
+            const FGs2BindError Err = bStubOk ? FGs2BindError() : FGs2BindError::MakeInvalidContextError();
+            Gs2Bind::Detail::DispatchToGameThread([OnComplete = MoveTemp(OnComplete), Err]()
+            {
+                if (OnComplete) { OnComplete(Err); }
+            });
+            return;
+        }
+        const FBlackListLoader Self = *this;
+        const Gs2::UE5::Core::Domain::FGs2DomainPtr Gs2 = Client.Domain;
+        const Gs2::UE5::Util::IGameSessionPtr SessionPtr = Session.Session;
+        Gs2Bind::Detail::EnqueueNetworkTask([Self, Gs2, SessionPtr, OnComplete = MoveTemp(OnComplete)]() mutable
+        {
+            (void)Self;
+            (void)SessionPtr;
+            if (!Gs2.IsValid() || !Gs2->Friend.IsValid())
+            {
+                const FGs2BindError BindErr = FGs2BindError::MakeInvalidContextError();
+                Gs2Bind::Detail::DispatchToGameThread([OnComplete = MoveTemp(OnComplete), BindErr]()
+                {
+                    if (OnComplete) { OnComplete(BindErr); }
+                });
+                return;
+            }
+            const auto ActionDomain = Gs2->Friend->Namespace(Self.NamespaceName)->Me(SessionPtr)->BlackList();
+            if (!ActionDomain.IsValid())
+            {
+                const FGs2BindError BindErr = FGs2BindError::MakeInvalidContextError();
+                Gs2Bind::Detail::DispatchToGameThread([OnComplete = MoveTemp(OnComplete), BindErr]()
+                {
+                    if (OnComplete) { OnComplete(BindErr); }
+                });
+                return;
+            }
+            const auto Future = ActionDomain->ApplyBlackList(
+            );
+            if (!Future.IsValid())
+            {
+                const FGs2BindError BindErr = FGs2BindError::MakeInvalidContextError();
+                Gs2Bind::Detail::DispatchToGameThread([OnComplete = MoveTemp(OnComplete), BindErr]()
+                {
+                    if (OnComplete) { OnComplete(BindErr); }
+                });
+                return;
+            }
+            Future->StartSynchronousTask();
+            Gs2::Core::Model::FGs2ErrorPtr LastError = nullptr;
+            if (Future->GetTask().IsError())
+            {
+                LastError = Future->GetTask().Error();
+                Future->EnsureCompletion();
+            }
+            else
+            {
+                Future->EnsureCompletion();
+            }
+            const FGs2BindError BindErr = FGs2BindError::FromGs2Error(LastError);
+            Gs2Bind::Detail::DispatchToGameThread([OnComplete = MoveTemp(OnComplete), BindErr]()
+            {
+                if (OnComplete) { OnComplete(BindErr); }
+            });
+        });
+    }
+
     void FBlackListLoader::RegisterBlackList(
         const FGs2BindClientHandle& Client,
         const FGs2BindSessionHandle& Session,

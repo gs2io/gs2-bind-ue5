@@ -9,6 +9,13 @@
       ],
       "stampSheet": false
     },
+    "Gs2Friend:ApplyBlackList": {
+      "domainModel": "BlackList",
+      "ezName": "ApplyBlackList",
+      "loader": "BlackList",
+      "params": [],
+      "stampSheet": false
+    },
     "Gs2Friend:DeleteFriend": {
       "domainModel": "Friend",
       "ezName": "DeleteFriend",
