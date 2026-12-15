@@ -60,6 +60,30 @@ namespace Gs2Bind::Gs2Friend
             const FGs2BindSessionHandle& Session
         ) const;
 
+        struct FApplyBlackListParams
+        {
+        };
+
+        void ApplyBlackList(
+            const FGs2BindClientHandle& Client,
+            const FGs2BindSessionHandle& Session,
+            TFunction<void(const FGs2BindError&)> OnComplete = nullptr
+        ) const;
+
+        void ApplyBlackList(
+            const FGs2BindClientHandle& Client,
+            const FGs2BindSessionHandle& Session,
+            const FApplyBlackListParams& Params,
+            TFunction<void(const FGs2BindError&)> OnComplete = nullptr
+        ) const
+        {
+            ApplyBlackList(
+                Client,
+                Session,
+                MoveTemp(OnComplete)
+            );
+        }
+
         struct FRegisterBlackListParams
         {
             FString TargetUserId;
