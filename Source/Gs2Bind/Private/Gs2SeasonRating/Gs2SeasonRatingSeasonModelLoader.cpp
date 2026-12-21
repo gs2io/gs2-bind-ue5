@@ -22,6 +22,7 @@
 #include "Core/Model/Gs2Error.h"
 #include "Util/Net/IGameSession.h"
 #include "SeasonRating/Domain/EzGs2SeasonRating.h"
+#include "SeasonRating/Domain/Model/Gs2SeasonRatingEzReceivedSeasonRewardGameSessionDomain.h"
 #include "SeasonRating/Domain/Model/Gs2SeasonRatingEzSeasonModelDomain.h"
 
 namespace Gs2Bind::Gs2SeasonRating
@@ -259,5 +260,100 @@ namespace Gs2Bind::Gs2SeasonRating
         {
             Client.Domain->Super->ClearCache();
         }
+    }
+
+    void FSeasonModelLoader::ReceiveSeasonReward(
+        const FGs2BindClientHandle& Client,
+        const FGs2BindSessionHandle& Session,
+        const TOptional<TArray<TSharedPtr<Gs2::UE5::SeasonRating::Model::FEzConfig>>>& InConfig,
+        const TOptional<FString>& InDuplicationAvoider,
+        TFunction<void(const FGs2BindError&)> OnComplete
+    ) const
+    {
+        (void)InDuplicationAvoider;
+        const bool bSessionOk = Session.HasLiveSession();
+        if (!Client.HasLiveDomain() || !bSessionOk)
+        {
+            const bool bStubOk = !Client.HasLiveDomain() && Client.IsValid() && !Session.HasLiveSession() && Session.IsValid();
+            const FGs2BindError Err = bStubOk ? FGs2BindError() : FGs2BindError::MakeInvalidContextError();
+            Gs2Bind::Detail::DispatchToGameThread([OnComplete = MoveTemp(OnComplete), Err]()
+            {
+                if (OnComplete) { OnComplete(Err); }
+            });
+            return;
+        }
+        const FSeasonModelLoader Self = *this;
+        const Gs2::UE5::Core::Domain::FGs2DomainPtr Gs2 = Client.Domain;
+        const Gs2::UE5::Util::IGameSessionPtr SessionPtr = Session.Session;
+        Gs2Bind::Detail::EnqueueNetworkTask([Self, Gs2, SessionPtr, InConfig, OnComplete = MoveTemp(OnComplete)]() mutable
+        {
+            (void)Self;
+            (void)SessionPtr;
+            if (!Gs2.IsValid() || !Gs2->SeasonRating.IsValid())
+            {
+                const FGs2BindError BindErr = FGs2BindError::MakeInvalidContextError();
+                Gs2Bind::Detail::DispatchToGameThread([OnComplete = MoveTemp(OnComplete), BindErr]()
+                {
+                    if (OnComplete) { OnComplete(BindErr); }
+                });
+                return;
+            }
+            const auto ActionDomain = Gs2->SeasonRating->Namespace(Self.NamespaceName)->Me(SessionPtr)->ReceivedSeasonReward(Self.SeasonName);
+            if (!ActionDomain.IsValid())
+            {
+                const FGs2BindError BindErr = FGs2BindError::MakeInvalidContextError();
+                Gs2Bind::Detail::DispatchToGameThread([OnComplete = MoveTemp(OnComplete), BindErr]()
+                {
+                    if (OnComplete) { OnComplete(BindErr); }
+                });
+                return;
+            }
+            const auto Future = ActionDomain->ReceiveSeasonReward(
+                InConfig
+            );
+            if (!Future.IsValid())
+            {
+                const FGs2BindError BindErr = FGs2BindError::MakeInvalidContextError();
+                Gs2Bind::Detail::DispatchToGameThread([OnComplete = MoveTemp(OnComplete), BindErr]()
+                {
+                    if (OnComplete) { OnComplete(BindErr); }
+                });
+                return;
+            }
+            Future->StartSynchronousTask();
+            Gs2::Core::Model::FGs2ErrorPtr LastError = nullptr;
+            if (Future->GetTask().IsError())
+            {
+                LastError = Future->GetTask().Error();
+                Future->EnsureCompletion();
+            }
+            else
+            {
+                const auto Transaction = Future->GetTask().Result();
+                Future->EnsureCompletion();
+                if (IsEngineExitRequested())
+                {
+                    return;
+                }
+                if (Transaction.IsValid())
+                {
+                    const auto WaitFuture = Transaction->Wait(true);
+                    if (WaitFuture.IsValid())
+                    {
+                        WaitFuture->StartSynchronousTask();
+                        if (WaitFuture->GetTask().IsError())
+                        {
+                            LastError = WaitFuture->GetTask().Error();
+                        }
+                        WaitFuture->EnsureCompletion();
+                    }
+                }
+            }
+            const FGs2BindError BindErr = FGs2BindError::FromGs2Error(LastError);
+            Gs2Bind::Detail::DispatchToGameThread([OnComplete = MoveTemp(OnComplete), BindErr]()
+            {
+                if (OnComplete) { OnComplete(BindErr); }
+            });
+        });
     }
 }

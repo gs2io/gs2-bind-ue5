@@ -19,6 +19,7 @@
 
 #include "CoreMinimal.h"
 #include "Gs2BindTypes.h"
+#include "SeasonRating/Model/Gs2SeasonRatingEzConfig.h"
 #include "SeasonRating/Model/Gs2SeasonRatingEzSeasonModel.h"
 
 namespace Gs2Bind::Gs2SeasonRating
@@ -63,5 +64,39 @@ namespace Gs2Bind::Gs2SeasonRating
             const FGs2BindClientHandle& Client,
             const FGs2BindSessionHandle& Session
         ) const;
+
+        struct FReceiveSeasonRewardParams
+        {
+            TOptional<TArray<TSharedPtr<Gs2::UE5::SeasonRating::Model::FEzConfig>>> Config = TOptional<TArray<TSharedPtr<Gs2::UE5::SeasonRating::Model::FEzConfig>>>();
+            TOptional<FString> DuplicationAvoider = TOptional<FString>();
+            FReceiveSeasonRewardParams& WithConfig(const TOptional<TArray<TSharedPtr<Gs2::UE5::SeasonRating::Model::FEzConfig>>>& InConfig) { Config = InConfig; return *this; }
+            FReceiveSeasonRewardParams& WithConfig(const TArray<TSharedPtr<Gs2::UE5::SeasonRating::Model::FEzConfig>>& InConfig) { Config = InConfig; return *this; }
+            FReceiveSeasonRewardParams& WithDuplicationAvoider(const TOptional<FString>& InDuplicationAvoider) { DuplicationAvoider = InDuplicationAvoider; return *this; }
+            FReceiveSeasonRewardParams& WithDuplicationAvoider(const FString& InDuplicationAvoider) { DuplicationAvoider = InDuplicationAvoider; return *this; }
+        };
+
+        void ReceiveSeasonReward(
+            const FGs2BindClientHandle& Client,
+            const FGs2BindSessionHandle& Session,
+            const TOptional<TArray<TSharedPtr<Gs2::UE5::SeasonRating::Model::FEzConfig>>>& InConfig = TOptional<TArray<TSharedPtr<Gs2::UE5::SeasonRating::Model::FEzConfig>>>(),
+            const TOptional<FString>& InDuplicationAvoider = TOptional<FString>(),
+            TFunction<void(const FGs2BindError&)> OnComplete = nullptr
+        ) const;
+
+        void ReceiveSeasonReward(
+            const FGs2BindClientHandle& Client,
+            const FGs2BindSessionHandle& Session,
+            const FReceiveSeasonRewardParams& Params,
+            TFunction<void(const FGs2BindError&)> OnComplete = nullptr
+        ) const
+        {
+            ReceiveSeasonReward(
+                Client,
+                Session,
+                Params.Config,
+                Params.DuplicationAvoider,
+                MoveTemp(OnComplete)
+            );
+        }
     };
 }
