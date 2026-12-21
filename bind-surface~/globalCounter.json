@@ -1,0 +1,158 @@
+{
+  "actions": {
+    "Gs2GlobalCounter:ReceiveReward": {
+      "domainModel": "User",
+      "ezName": "ReceiveReward",
+      "loader": "CounterModel",
+      "params": [
+        "threshold",
+        "targetId",
+        "config",
+        "duplicationAvoider"
+      ],
+      "stampSheet": true,
+      "studioModel": "CounterModel"
+    }
+  },
+  "loaders": {
+    "Contribution": {
+      "arrays": [
+        {
+          "className": "FContributionArrayLoader",
+          "ctor": [
+            "namespaceName",
+            "counterName"
+          ],
+          "ezType": "Gs2::UE5::GlobalCounter::Model::FEzContribution",
+          "iterator": "Contributions",
+          "limit": true
+        }
+      ],
+      "standalone": {
+        "className": "FContributionLoader",
+        "ctor": [
+          "namespaceName",
+          "counterName",
+          "targetId",
+          "season"
+        ],
+        "ezType": "Gs2::UE5::GlobalCounter::Model::FEzContribution"
+      }
+    },
+    "Counter": {
+      "standalone": {
+        "className": "FCounterLoader",
+        "ctor": [
+          "namespaceName",
+          "counterName",
+          "targetId",
+          "season"
+        ],
+        "ezType": "Gs2::UE5::GlobalCounter::Model::FEzCounter"
+      }
+    },
+    "CounterModel": {
+      "arrays": [
+        {
+          "className": "FCounterModelArrayLoader",
+          "ctor": [
+            "namespaceName"
+          ],
+          "ezType": "Gs2::UE5::GlobalCounter::Model::FEzCounterModel",
+          "iterator": "CounterModels",
+          "limit": true
+        }
+      ],
+      "standalone": {
+        "className": "FCounterModelLoader",
+        "ctor": [
+          "namespaceName",
+          "counterName"
+        ],
+        "ezType": "Gs2::UE5::GlobalCounter::Model::FEzCounterModel"
+      }
+    },
+    "CounterModel.rewards": {
+      "arrays": [
+        {
+          "className": "FCounterModelCounterRewardArrayLoader",
+          "ctor": [
+            "namespaceName",
+            "counterName"
+          ],
+          "ezType": "Gs2::UE5::GlobalCounter::Model::FEzCounterReward"
+        }
+      ],
+      "element": "CounterReward",
+      "parent": "CounterModel",
+      "standalone": {
+        "className": "FCounterModelCounterRewardLoader",
+        "ctor": [
+          "namespaceName",
+          "counterName",
+          "counterRewardThreshold"
+        ],
+        "elementKey": {
+          "kind": "member",
+          "name": "counterRewardThreshold"
+        },
+        "ezType": "Gs2::UE5::GlobalCounter::Model::FEzCounterReward"
+      }
+    },
+    "CounterModel.rewards.acquireActions": {
+      "arrays": [
+        {
+          "className": "FCounterModelCounterRewardAcquireActionArrayLoader",
+          "ctor": [
+            "namespaceName",
+            "counterName",
+            "counterRewardThreshold"
+          ],
+          "ezType": "Gs2::UE5::GlobalCounter::Model::FEzAcquireAction"
+        }
+      ],
+      "element": "AcquireAction",
+      "parent": "CounterModel.rewards",
+      "standalone": {
+        "className": "FCounterModelCounterRewardAcquireActionLoader",
+        "ctor": [
+          "namespaceName",
+          "counterName",
+          "counterRewardThreshold",
+          "acquireActionIndex"
+        ],
+        "elementKey": {
+          "kind": "index",
+          "name": "acquireActionIndex"
+        },
+        "ezType": "Gs2::UE5::GlobalCounter::Model::FEzAcquireAction"
+      }
+    },
+    "ReceivedReward": {
+      "arrays": [
+        {
+          "className": "FReceivedRewardArrayLoader",
+          "ctor": [
+            "namespaceName",
+            "counterName"
+          ],
+          "ezType": "Gs2::UE5::GlobalCounter::Model::FEzReceivedReward",
+          "iterator": "ReceivedRewards",
+          "limit": true
+        }
+      ],
+      "standalone": {
+        "className": "FReceivedRewardLoader",
+        "ctor": [
+          "namespaceName",
+          "counterName",
+          "targetId",
+          "season"
+        ],
+        "ezType": "Gs2::UE5::GlobalCounter::Model::FEzReceivedReward"
+      }
+    }
+  },
+  "service": "globalCounter",
+  "unhostedActions": []
+}
