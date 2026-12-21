@@ -1,5 +1,16 @@
 {
   "actions": {
+    "Gs2SeasonRating:ReceiveSeasonReward": {
+      "domainModel": "ReceivedSeasonReward",
+      "ezName": "ReceiveSeasonReward",
+      "loader": "SeasonModel",
+      "params": [
+        "config",
+        "duplicationAvoider"
+      ],
+      "stampSheet": true,
+      "studioModel": "SeasonModel"
+    },
     "Gs2SeasonRating:Vote": {
       "domainModel": "Namespace",
       "ezName": "Vote",
@@ -25,6 +36,48 @@
           "keyId"
         ],
         "ezType": "Gs2::UE5::SeasonRating::Model::FEzSignedBallot"
+      }
+    },
+    "Participation": {
+      "arrays": [
+        {
+          "className": "FParticipationArrayLoader",
+          "ctor": [
+            "namespaceName"
+          ],
+          "ezType": "Gs2::UE5::SeasonRating::Model::FEzParticipation",
+          "iterator": "Participations",
+          "limit": true
+        }
+      ],
+      "standalone": {
+        "className": "FParticipationLoader",
+        "ctor": [
+          "namespaceName",
+          "seasonName"
+        ],
+        "ezType": "Gs2::UE5::SeasonRating::Model::FEzParticipation"
+      }
+    },
+    "ReceivedSeasonReward": {
+      "arrays": [
+        {
+          "className": "FReceivedSeasonRewardArrayLoader",
+          "ctor": [
+            "namespaceName"
+          ],
+          "ezType": "Gs2::UE5::SeasonRating::Model::FEzReceivedSeasonReward",
+          "iterator": "ReceivedSeasonRewards",
+          "limit": true
+        }
+      ],
+      "standalone": {
+        "className": "FReceivedSeasonRewardLoader",
+        "ctor": [
+          "namespaceName",
+          "seasonName"
+        ],
+        "ezType": "Gs2::UE5::SeasonRating::Model::FEzReceivedSeasonReward"
       }
     },
     "SeasonModel": {
@@ -73,6 +126,35 @@
           "name": "tierModelIndex"
         },
         "ezType": "Gs2::UE5::SeasonRating::Model::FEzTierModel"
+      }
+    },
+    "SeasonModel.tiers.rewardAcquireActions": {
+      "arrays": [
+        {
+          "className": "FSeasonModelTierModelAcquireActionArrayLoader",
+          "ctor": [
+            "namespaceName",
+            "seasonName",
+            "tierModelIndex"
+          ],
+          "ezType": "Gs2::UE5::SeasonRating::Model::FEzAcquireAction"
+        }
+      ],
+      "element": "AcquireAction",
+      "parent": "SeasonModel.tiers",
+      "standalone": {
+        "className": "FSeasonModelTierModelAcquireActionLoader",
+        "ctor": [
+          "namespaceName",
+          "seasonName",
+          "tierModelIndex",
+          "acquireActionIndex"
+        ],
+        "elementKey": {
+          "kind": "index",
+          "name": "acquireActionIndex"
+        },
+        "ezType": "Gs2::UE5::SeasonRating::Model::FEzAcquireAction"
       }
     }
   },
