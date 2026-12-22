@@ -22,6 +22,33 @@
         "ezType": "Gs2::UE5::SerialKey::Model::FEzCampaignModel"
       }
     },
+    "CampaignModel.acquireActions": {
+      "arrays": [
+        {
+          "className": "FCampaignModelAcquireActionArrayLoader",
+          "ctor": [
+            "namespaceName",
+            "campaignModelName"
+          ],
+          "ezType": "Gs2::UE5::SerialKey::Model::FEzAcquireAction"
+        }
+      ],
+      "element": "AcquireAction",
+      "parent": "CampaignModel",
+      "standalone": {
+        "className": "FCampaignModelAcquireActionLoader",
+        "ctor": [
+          "namespaceName",
+          "campaignModelName",
+          "acquireActionIndex"
+        ],
+        "elementKey": {
+          "kind": "index",
+          "name": "acquireActionIndex"
+        },
+        "ezType": "Gs2::UE5::SerialKey::Model::FEzAcquireAction"
+      }
+    },
     "SerialKey": {
       "standalone": {
         "className": "FSerialKeyLoader",
