@@ -104,8 +104,11 @@ namespace Gs2Bind::Gs2Account
         struct FAddTakeOverSettingOpenIdConnectParams
         {
             FString IdToken;
+            TOptional<FString> AuthorizationCode = TOptional<FString>();
             TOptional<FString> DuplicationAvoider = TOptional<FString>();
             FAddTakeOverSettingOpenIdConnectParams& WithIdToken(const FString& InIdToken) { IdToken = InIdToken; return *this; }
+            FAddTakeOverSettingOpenIdConnectParams& WithAuthorizationCode(const TOptional<FString>& InAuthorizationCode) { AuthorizationCode = InAuthorizationCode; return *this; }
+            FAddTakeOverSettingOpenIdConnectParams& WithAuthorizationCode(const FString& InAuthorizationCode) { AuthorizationCode = InAuthorizationCode; return *this; }
             FAddTakeOverSettingOpenIdConnectParams& WithDuplicationAvoider(const TOptional<FString>& InDuplicationAvoider) { DuplicationAvoider = InDuplicationAvoider; return *this; }
             FAddTakeOverSettingOpenIdConnectParams& WithDuplicationAvoider(const FString& InDuplicationAvoider) { DuplicationAvoider = InDuplicationAvoider; return *this; }
         };
@@ -114,6 +117,7 @@ namespace Gs2Bind::Gs2Account
             const FGs2BindClientHandle& Client,
             const FGs2BindSessionHandle& Session,
             const FString& InIdToken,
+            const TOptional<FString>& InAuthorizationCode = TOptional<FString>(),
             const TOptional<FString>& InDuplicationAvoider = TOptional<FString>(),
             TFunction<void(const FGs2BindError&)> OnComplete = nullptr
         ) const;
@@ -129,6 +133,7 @@ namespace Gs2Bind::Gs2Account
                 Client,
                 Session,
                 Params.IdToken,
+                Params.AuthorizationCode,
                 Params.DuplicationAvoider,
                 MoveTemp(OnComplete)
             );
