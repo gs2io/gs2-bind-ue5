@@ -148,6 +148,26 @@
   },
   "loaders": {
     "Guild": {
+      "arrays": [
+        {
+          "className": "FGuildArrayLoader",
+          "ctor": [
+            "namespaceName",
+            "guildModelName",
+            "displayName",
+            "attributes1",
+            "attributes2",
+            "attributes3",
+            "attributes4",
+            "attributes5",
+            "joinPolicies",
+            "includeFullMembersGuild"
+          ],
+          "ezType": "Gs2::UE5::Guild::Model::FEzGuild",
+          "iterator": "SearchGuilds",
+          "limit": true
+        }
+      ],
       "standalone": {
         "className": "FGuildLoader",
         "ctor": [
