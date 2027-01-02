@@ -333,6 +333,7 @@ namespace Gs2Bind::Gs2Account
         const FGs2BindClientHandle& Client,
         const FGs2BindSessionHandle& Session,
         const FString& InIdToken,
+        const TOptional<FString>& InAuthorizationCode,
         const TOptional<FString>& InDuplicationAvoider,
         TFunction<void(const FGs2BindError&)> OnComplete
     ) const
@@ -352,7 +353,7 @@ namespace Gs2Bind::Gs2Account
         const FTakeOverLoader Self = *this;
         const Gs2::UE5::Core::Domain::FGs2DomainPtr Gs2 = Client.Domain;
         const Gs2::UE5::Util::IGameSessionPtr SessionPtr = Session.Session;
-        Gs2Bind::Detail::EnqueueNetworkTask([Self, Gs2, SessionPtr, InIdToken, OnComplete = MoveTemp(OnComplete)]() mutable
+        Gs2Bind::Detail::EnqueueNetworkTask([Self, Gs2, SessionPtr, InIdToken, InAuthorizationCode, OnComplete = MoveTemp(OnComplete)]() mutable
         {
             (void)Self;
             (void)SessionPtr;
@@ -376,7 +377,8 @@ namespace Gs2Bind::Gs2Account
                 return;
             }
             const auto Future = ActionDomain->AddTakeOverSettingOpenIdConnect(
-                InIdToken
+                InIdToken,
+                InAuthorizationCode
             );
             if (!Future.IsValid())
             {
